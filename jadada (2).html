@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولّد الجذاذات</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>window.MathJax={startup:{typeset:false},tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'none'},options:{enableMenu:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(150deg,#ffe45c,#ff9a3c 45%,#ff4f8b);background-attachment:fixed;color:#2b1055;font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif}
+.bar{padding:16px;text-align:center}
+h1{margin:0 0 12px;font-size:clamp(34px,8vw,56px);font-weight:800;color:#fff;text-shadow:4px 4px 0 #5b21b6}
+.card{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:#fff;border:3px solid #2b1055;border-radius:22px;box-shadow:6px 6px 0 #2b1055;padding:14px;max-width:1000px;margin:auto}
+input,button{font:inherit;padding:7px 14px;border:2px solid #2b1055;border-radius:99px;max-width:100%}
+button{color:#fff;background:#7c3aed;box-shadow:3px 3px 0 #2b1055;cursor:pointer}
+button:active{transform:translate(3px,3px);box-shadow:none}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #0284C7}
+#go{background:#DC2626;font-size:1.25em;font-weight:800}
+#print{background:#0369a1}
+#start,#orient{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:24px;align-items:center}
+.tile{width:min(240px,80vw);aspect-ratio:1;border-radius:28px;font-size:1.4em;font-weight:800;box-shadow:7px 7px 0 #2b1055}
+.tile span{display:block;font-size:3em}
+.tile svg.page-icon{display:block;width:72px;height:72px;margin:0 auto 10px;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:rgba(255,255,255,0.16)}
+
+/* AI Circuit Brain Emblem styling inside start button */
+.tile .ai-brain-btn-icon{
+  display:block;
+  width:92px;
+  height:92px;
+  margin:0 auto 8px;
+  overflow:visible;
+  filter:drop-shadow(0 0 8px rgba(56,189,248,0.65));
+}
+@keyframes circuitGlowPulse{
+  0%,100%{opacity:0.78;filter:drop-shadow(0 0 3px rgba(56,189,248,0.65)) drop-shadow(0 0 7px rgba(34,211,238,0.35))}
+  50%{opacity:1;filter:drop-shadow(0 0 6px rgba(125,211,252,0.95)) drop-shadow(0 0 12px rgba(34,211,238,0.75))}
+}
+@keyframes signalPacketFlow{
+  0%{stroke-dashoffset:180}
+  100%{stroke-dashoffset:-180}
+}
+@keyframes nodeCorePulse{
+  0%,100%{transform:scale(0.92);opacity:0.88}
+  50%{transform:scale(1.35);opacity:1}
+}
+@keyframes nodeHaloPulse{
+  0%,100%{transform:scale(0.85);opacity:0.2}
+  50%{transform:scale(1.75);opacity:0.65}
+}
+.tile .circuit-base-group{animation:circuitGlowPulse 3.4s ease-in-out infinite}
+.tile .signal-packet{stroke-dasharray:22 158;animation:signalPacketFlow 3.2s linear infinite}
+.tile .signal-packet.fast{animation-duration:2.2s}
+.tile .signal-packet.slow{animation-duration:4.4s}
+.tile .circuit-node-core{transform-box:fill-box;transform-origin:center;animation:nodeCorePulse 2.4s ease-in-out infinite}
+.tile .circuit-node-halo{transform-box:fill-box;transform-origin:center;animation:nodeHaloPulse 2.4s ease-in-out infinite}
+.tile .ai-text{font-family:'Cairo',sans-serif;font-weight:900;letter-spacing:0.03em;user-select:none}
+
+/* 3D Glossy Home Folder Icon styling inside local button */
+.tile .local-folder-btn-icon{
+  display:block;
+  width:96px;
+  height:96px;
+  margin:0 auto 6px;
+  overflow:visible;
+  filter:drop-shadow(0 6px 10px rgba(0,29,28,0.35));
+}
+@keyframes groundShadowCycle{
+  0%,100%{transform:scale(1);opacity:0.55}
+  45%,55%{transform:scale(1.06);opacity:0.38}
+}
+@keyframes frontFlapCycle{
+  0%,14%{transform:perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)}
+  46%,56%{transform:perspective(1100px) rotateX(-34deg) rotateY(8deg) translateZ(16px)}
+  88%,100%{transform:perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)}
+}
+@keyframes paperSheet1Cycle{
+  0%,14%{transform:translate(0px,0px) rotate(0deg)}
+  46%,56%{transform:translate(6px,-34px) rotate(2.6deg)}
+  88%,100%{transform:translate(0px,0px) rotate(0deg)}
+}
+@keyframes paperSheet2Cycle{
+  0%,14%{transform:translate(0px,0px) rotate(0deg)}
+  46%,56%{transform:translate(4px,-24px) rotate(1.7deg)}
+  88%,100%{transform:translate(0px,0px) rotate(0deg)}
+}
+@keyframes paperSheet3Cycle{
+  0%,14%{transform:translate(0px,0px) rotate(0deg)}
+  46%,56%{transform:translate(2px,-15px) rotate(0.9deg)}
+  88%,100%{transform:translate(0px,0px) rotate(0deg)}
+}
+@keyframes paperSheet4Cycle{
+  0%,14%{transform:translate(0px,0px) rotate(0deg)}
+  46%,56%{transform:translate(1px,-7px) rotate(0.3deg)}
+  88%,100%{transform:translate(0px,0px) rotate(0deg)}
+}
+@keyframes homeBadgeCycle{
+  0%,14%{transform:translate(0px,0px) scale(1)}
+  46%,56%{transform:translate(2px,-4px) scale(1.03)}
+  88%,100%{transform:translate(0px,0px) scale(1)}
+}
+@keyframes cavityDepthCycle{
+  0%,14%{opacity:0.78}
+  46%,56%{opacity:0.45}
+  88%,100%{opacity:0.78}
+}
+.tile .ground-shadow{transform-box:fill-box;transform-origin:center;animation:groundShadowCycle 5.4s cubic-bezier(0.45,0.05,0.55,0.95) infinite}
+.tile .front-flap-assembly{transform-box:fill-box;transform-origin:20% 96%;animation:frontFlapCycle 5.4s cubic-bezier(0.37,0,0.63,1) infinite}
+.tile .paper-sheet-1{transform-box:fill-box;transform-origin:25% 95%;animation:paperSheet1Cycle 5.4s cubic-bezier(0.37,0,0.63,1) infinite}
+.tile .paper-sheet-2{transform-box:fill-box;transform-origin:25% 95%;animation:paperSheet2Cycle 5.4s cubic-bezier(0.37,0,0.63,1) infinite}
+.tile .paper-sheet-3{transform-box:fill-box;transform-origin:25% 95%;animation:paperSheet3Cycle 5.4s cubic-bezier(0.37,0,0.63,1) infinite}
+.tile .paper-sheet-4{transform-box:fill-box;transform-origin:25% 95%;animation:paperSheet4Cycle 5.4s cubic-bezier(0.37,0,0.63,1) infinite}
+.tile .home-badge-group{transform-box:fill-box;transform-origin:center;animation:homeBadgeCycle 5.4s cubic-bezier(0.37,0,0.63,1) infinite}
+.tile .cavity-shadow-layer{animation:cavityDepthCycle 5.4s cubic-bezier(0.37,0,0.63,1) infinite}
+
+#start[hidden],#orient[hidden],#form[hidden],#vForm[hidden],#form [hidden],#vForm [hidden]{display:none}
+#form,#vForm{max-width:560px;padding:18px}
+#top,#vTop{width:100%;display:flex;justify-content:space-between}
+#top:has(#keyBtn[hidden]){justify-content:center}
+#keyBtn,#vKeyBtn{background:#fff;font-size:1.4em}
+#keybox,#vKeybox{width:100%;display:flex;flex-direction:column;gap:8px}
+#drop,#vDrop{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:18px 10px;border:4px dashed #2b1055;border-radius:36px;cursor:pointer;position:relative}
+#drop svg,#vDrop svg{width:140px;fill:none;stroke:#4c2889;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}
+#drop strong,#vDrop strong{font-size:clamp(34px,9vw,52px);font-weight:800}
+#fname,#vFname{overflow-wrap:anywhere;text-align:center}
+#drop input,#vDrop input{position:absolute;opacity:0;width:1px;height:1px}
+#drop:focus-within,#drop.over,#vDrop:focus-within,#vDrop.over{background:#f3e8ff}
+#drop.has svg,#vDrop.has svg{width:60px}#drop.has .arrow,#vDrop.has .arrow{display:none}
+.x{background:#2b1055!important;width:40px;height:40px;padding:0;margin-inline-start:auto;font-size:1.3em}
+#msg,#vMsg{width:100%;margin:0;font-weight:800}
+#vGo{background:#DC2626;font-size:1.25em;font-weight:800}
+#vPrint{background:#0369a1}
+#vFeedback{width:100%;padding:10px 14px;border-radius:14px;font-weight:700;text-align:center;border:2px solid #2b1055}
+#vFeedback.ok{background:#dcfce7;color:#14532d}
+#vFeedback.err{background:#fee2e2;color:#7f1d1d}
+#vFeedback.warn{background:#fef3c7;color:#78350f}
+#wrap{overflow-x:auto;padding:12px 12px 150px}
+#sheet{direction:ltr;background:#fff;width:277mm;margin:auto;padding:8px;font:17px/1.6 "Times New Roman",serif;color:#000;border-radius:8px;box-shadow:0 10px 30px #2b105566}
+#sheet{--z:2}
+#sheet:empty{display:none}
+.dot{width:32px;height:32px;padding:0;box-shadow:none}
+#sheet img,#sheet svg{cursor:pointer}
+.sel{outline:3px dashed #ff4f8b}
+#sheet p{cursor:pointer}
+#tools{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(380px,88vw);z-index:5}
+#tools[hidden],#tools [hidden]{display:none}
+#panel{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(420px,88vw);z-index:5}
+#panel[hidden]{display:none}
+#size{width:100%;accent-color:#DC2626;border:0}
+table{border-collapse:collapse;width:100%;border:1px solid #000}
+thead{display:table-header-group}
+.fig{display:block;padding:10px 3px 6px;break-inside:avoid;page-break-inside:avoid}
+#sheet .fig>img,#sheet .fig>svg{margin:0 auto}
+th,td{border:1px solid #000;padding:5px;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef2f3}
+#sheet p{margin:3px 0;white-space:pre-wrap}
+math{font-size:1.1em}
+svg,.pic{display:block;max-width:100%;height:auto;margin:6px auto}
+#sheet img.pic,#sheet svg{max-height:calc(6em * var(--z,2))}
+
+/* Vertical / Portrait Fiche Styles */
+#vWrap{padding:16px 12px 120px;direction:ltr}
+#vWrap[hidden]{display:none}
+.v-print-container{
+  width:100%;
+  max-width:210mm;
+  min-height:297mm;
+  margin:0 auto;
+  background:#ffffff;
+  color:#000000;
+  padding:12mm;
+  border-radius:8px;
+  box-shadow:0 12px 32px rgba(43,16,85,0.35);
+  font-family:'Cairo','Times New Roman',serif;
+  box-sizing:border-box;
+}
+.v-header-box{
+  border:2px solid #1e293b;
+  border-radius:8px;
+  padding:10px 14px;
+  margin-bottom:14px;
+  background:#f8fafc;
+}
+.v-header-top{
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+  font-size:14px;
+  border-bottom:1px solid #cbd5e1;
+  padding-bottom:6px;
+  margin-bottom:8px;
+}
+.v-header-bottom{
+  display:flex;
+  justify-content:space-between;
+  font-size:13.5px;
+  gap:12px;
+}
+table.fiche-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  border:1.5px solid #0f172a;
+}
+table.fiche-table th,
+table.fiche-table td{
+  border:1px solid #0f172a;
+  padding:8px;
+  vertical-align:top;
+  word-wrap:break-word;
+  overflow-wrap:break-word;
+}
+table.fiche-table th{
+  background:#e2e8f0;
+  font-weight:800;
+  font-size:13px;
+  text-align:center;
+}
+.col-seance{width:5%;text-align:center}
+.col-duree{width:5%;text-align:center}
+.col-contenu{width:60%}
+.col-role-ens{width:9%}
+.col-role-app{width:9%}
+.col-obs{width:12%}
+table.fiche-table th{font-size:10.5px;padding:6px 2px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+table.fiche-table td.col-seance,table.fiche-table td.col-duree{padding:6px 2px}
+/* المعادلات داخل السطر: تبقى في نفس السطر مع النص */
+#vWrap mjx-container:not([display="true"]){display:inline-block!important;margin:0 2px!important;vertical-align:middle}
+#vWrap mjx-container svg{display:inline!important;margin:0!important;max-width:none;vertical-align:middle}
+#vWrap mjx-container[display="true"]{margin:4px 0!important}
+
+.slide-block{margin-bottom:14px}
+.lesson-line{margin:5px 0;line-height:1.55;font-size:14px}
+.ped-roman-title{color:#DC2626;font-weight:900;font-size:15.5px}
+.ped-green-item{color:#16A34A;font-weight:800}
+.ped-def-ex{color:#0284C7;font-weight:800}
+.ped-rem{color:#78350F;font-weight:800}
+.ped-prop{color:#EA580C;font-weight:800}
+.ped-rule{color:#EC4899;font-weight:800}
+.ped-act{color:#0D9488;font-weight:800}
+.ped-app{color:#9333EA;font-weight:800}
+.ped-normal{color:#000000}
+
+.editable-paragraph-block{
+  position:relative;
+  padding:3px 6px;
+  margin:3px 0;
+  border-radius:6px;
+  transition:background-color 0.15s ease;
+}
+.editable-paragraph-block:hover{background:rgba(124,58,237,0.05)}
+.editable-paragraph-block.active-paragraph{
+  outline:2px dashed #7c3aed;
+  background:rgba(124,58,237,0.08);
+}
+.paragraph-color-bar{
+  display:none;
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:6px;
+  padding-top:5px;
+  border-top:1px dashed #cbd5e1;
+}
+.editable-paragraph-block.active-paragraph .paragraph-color-bar{display:flex}
+.color-swatch-btn{
+  background:#ffffff;
+  box-shadow:none;
+  border-radius:6px;
+  padding:2px 7px;
+  font-size:11px;
+  font-weight:800;
+  border-width:1.5px;
+}
+
+.figure-wrapper{
+  position:relative;
+  display:block;
+  margin:10px auto;
+  text-align:center;
+  break-inside:avoid;
+  page-break-inside:avoid;
+}
+.detected-figure{
+  display:inline-block;
+  width:65%;
+  max-width:100%;
+  height:auto;
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  cursor:grab;
+}
+.detected-figure:active{cursor:grabbing}
+.figure-toolbar{
+  display:none;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+  margin-top:6px;
+  position:relative;
+  z-index:3;
+}
+.figure-wrapper.active-fig .figure-toolbar{display:flex}
+.figure-wrapper.active-fig .detected-figure{outline:2px dashed #7c3aed}
+.act-btn{color:#fff;box-shadow:none;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;border:0}
+.fig-btn{
+  background:#334155;
+  color:#fff;
+  box-shadow:none;
+  border-radius:6px;
+  padding:3px 9px;
+  font-size:11.5px;
+}
+
+@page{size:A4 landscape;margin:10mm 10mm 15mm}
+@media print{
+  #sheet p,#sheet img,#sheet svg{break-inside:avoid}
+  .sec{break-inside:avoid!important}
+  #sheet p.sec-h{break-after:avoid!important}
+  #sheet .fig{break-before:avoid!important}
+  .bar,#panel,#tools,.no-print{display:none!important}
+  .sel{outline:0}
+  body{background:#fff}
+  #sheet{box-shadow:none}
+  #wrap{padding:0;overflow:visible}
+  #sheet{width:auto;padding:0}
+  body.portrait-print #wrap{display:none!important}
+  body.portrait-print #vWrap{display:block!important;padding:0!important}
+  body.portrait-print .v-print-container{
+    box-shadow:none!important;
+    border-radius:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-height:auto!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  body:not(.portrait-print) #vWrap{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#sheet mjx-container svg{display:inline;margin:0;max-width:none;max-height:none!important;cursor:inherit}
+#sheet mjx-container[display="true"]{margin:4px 0!important}
+#sheet{padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#sheet .sel{touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sheet .sel[contenteditable]{touch-action:auto;cursor:text;user-select:text;-webkit-user-select:text}
+</style>
+</head>
+<body>
+<div class="bar">
+<h1>🚀 مولّد الجذاذات</h1>
+
+<!-- Main Landing Screen -->
+<div id="start">
+<button class="tile" data-mode="ai" style="background:#7c3aed">
+  <svg id="brainSvg" class="ai-brain-btn-icon" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="innerCavityGrad" cx="50%" cy="50%" r="54%">
+        <stop offset="0%" stop-color="#1b0c42" />
+        <stop offset="65%" stop-color="#26105c" />
+        <stop offset="100%" stop-color="#3b1585" />
+      </radialGradient>
+      <linearGradient id="lobeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#f1f5f9" />
+      </linearGradient>
+      <filter id="lobeDropShadow" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2e1065" flood-opacity="0.45" />
+      </filter>
+      <filter id="cyanGlowFilter" x="-35%" y="-35%" width="170%" height="170%">
+        <feGaussianBlur stdDeviation="3" result="blurSmall" />
+        <feGaussianBlur stdDeviation="7.5" result="blurLarge" />
+        <feMerge>
+          <feMergeNode in="blurLarge" />
+          <feMergeNode in="blurSmall" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <filter id="nodeGlowFilter" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <clipPath id="brainCavityClip">
+        <path d="
+          M 390 120
+          C 305 125, 220 180, 190 270
+          C 160 365, 170 500, 222 590
+          C 262 660, 328 698, 390 700
+          L 390 540
+          L 410 540
+          L 410 700
+          C 472 698, 538 660, 578 590
+          C 630 500, 640 365, 610 270
+          C 580 180, 495 125, 410 120
+          Z
+        " />
+      </clipPath>
+    </defs>
+    <circle cx="400" cy="405" r="250" fill="url(#innerCavityGrad)" />
+    <g id="circuitLayer" clip-path="url(#brainCavityClip)">
+      <g class="circuit-base-group" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#cyanGlowFilter)">
+        <path d="M 352 375 L 310 333 L 265 333 L 230 298 L 230 225" />
+        <path d="M 360 355 L 328 323 L 328 265 L 282 219 L 282 175" />
+        <path d="M 345 392 L 292 392 L 252 352 L 190 352" />
+        <path d="M 372 342 L 372 255 L 340 223 L 340 160" />
+        <path d="M 352 435 L 310 477 L 262 477 L 222 517 L 222 590" />
+        <path d="M 362 452 L 332 482 L 332 545 L 282 595 L 282 650" />
+        <path d="M 345 418 L 282 418 L 238 462 L 180 462" />
+        <path d="M 375 468 L 375 568 L 345 598 L 345 660" />
+        <path d="M 448 375 L 490 333 L 535 333 L 570 298 L 570 225" />
+        <path d="M 440 355 L 472 323 L 472 265 L 518 219 L 518 175" />
+        <path d="M 455 392 L 508 392 L 548 352 L 610 352" />
+        <path d="M 428 342 L 428 255 L 460 223 L 460 160" />
+        <path d="M 448 435 L 490 477 L 538 477 L 578 517 L 578 590" />
+        <path d="M 438 452 L 468 482 L 468 545 L 518 595 L 518 650" />
+        <path d="M 455 418 L 518 418 L 562 462 L 620 462" />
+        <path d="M 425 468 L 425 568 L 455 598 L 455 660" />
+      </g>
+      <g fill="none" stroke="#e0f2fe" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#cyanGlowFilter)">
+        <path class="signal-packet" d="M 352 375 L 310 333 L 265 333 L 230 298 L 230 225" />
+        <path class="signal-packet fast" d="M 360 355 L 328 323 L 328 265 L 282 219 L 282 175" />
+        <path class="signal-packet slow" d="M 345 392 L 292 392 L 252 352 L 190 352" />
+        <path class="signal-packet" d="M 352 435 L 310 477 L 262 477 L 222 517 L 222 590" />
+        <path class="signal-packet fast" d="M 362 452 L 332 482 L 332 545 L 282 595 L 282 650" />
+        <path class="signal-packet fast" d="M 448 375 L 490 333 L 535 333 L 570 298 L 570 225" />
+        <path class="signal-packet slow" d="M 440 355 L 472 323 L 472 265 L 518 219 L 518 175" />
+        <path class="signal-packet" d="M 455 392 L 508 392 L 548 352 L 610 352" />
+        <path class="signal-packet fast" d="M 448 435 L 490 477 L 538 477 L 578 517 L 578 590" />
+        <path class="signal-packet slow" d="M 438 452 L 468 482 L 468 545 L 518 595 L 518 650" />
+      </g>
+      <g id="nodesGroup"></g>
+    </g>
+    <g id="brainLobes" fill="url(#lobeGradient)" filter="url(#lobeDropShadow)">
+      <path d="M 384 92 C 342 92, 312 122, 312 158 C 312 184, 330 202, 352 204 C 366 205, 376 216, 376 230 C 376 244, 364 254, 350 254 C 322 254, 304 274, 304 300 C 304 328, 328 348, 358 348 C 376 348, 388 334, 388 314 L 388 102 C 388 96, 386 92, 384 92 Z" />
+      <path d="M 296 106 C 242 114, 196 154, 186 206 C 181 232, 198 254, 222 256 C 242 258, 258 242, 260 222 C 262 204, 276 192, 294 192 C 306 192, 314 182, 314 170 C 314 152, 300 140, 282 140 C 266 140, 256 128, 260 115 C 264 105, 280 104, 296 106 Z" />
+      <path d="M 174 226 C 138 254, 118 298, 122 344 C 125 372, 148 390, 174 388 C 196 386, 212 368, 212 346 C 212 328, 226 316, 244 316 C 262 316, 276 302, 276 284 C 276 264, 258 250, 238 252 C 212 255, 192 242, 174 226 Z" />
+      <path d="M 118 366 C 92 404, 86 456, 104 500 C 116 528, 144 540, 170 530 C 192 521, 202 496, 194 474 C 188 458, 198 440, 216 438 C 236 436, 250 418, 248 398 C 246 378, 226 366, 206 370 C 178 375, 146 372, 118 366 Z" />
+      <path d="M 114 522 C 128 578, 166 626, 216 652 C 242 665, 270 652, 278 626 C 285 604, 272 580, 250 574 C 232 569, 224 550, 230 532 C 236 514, 224 494, 204 492 C 180 490, 162 508, 156 528 C 148 542, 128 538, 114 522 Z" />
+      <path d="M 234 664 C 272 698, 326 716, 378 714 C 386 714, 390 706, 390 696 L 390 582 C 390 568, 378 558, 364 558 C 348 558, 336 572, 336 588 C 336 604, 322 616, 306 616 C 288 616, 274 602, 274 584 C 274 568, 258 558, 244 564 C 226 572, 222 596, 232 616 C 240 632, 234 650, 234 664 Z" />
+      <g transform="translate(800, 0) scale(-1, 1)">
+        <path d="M 384 92 C 342 92, 312 122, 312 158 C 312 184, 330 202, 352 204 C 366 205, 376 216, 376 230 C 376 244, 364 254, 350 254 C 322 254, 304 274, 304 300 C 304 328, 328 348, 358 348 C 376 348, 388 334, 388 314 L 388 102 C 388 96, 386 92, 384 92 Z" />
+        <path d="M 296 106 C 242 114, 196 154, 186 206 C 181 232, 198 254, 222 256 C 242 258, 258 242, 260 222 C 262 204, 276 192, 294 192 C 306 192, 314 182, 314 170 C 314 152, 300 140, 282 140 C 266 140, 256 128, 260 115 C 264 105, 280 104, 296 106 Z" />
+        <path d="M 174 226 C 138 254, 118 298, 122 344 C 125 372, 148 390, 174 388 C 196 386, 212 368, 212 346 C 212 328, 226 316, 244 316 C 262 316, 276 302, 276 284 C 276 264, 258 250, 238 252 C 212 255, 192 242, 174 226 Z" />
+        <path d="M 118 366 C 92 404, 86 456, 104 500 C 116 528, 144 540, 170 530 C 192 521, 202 496, 194 474 C 188 458, 198 440, 216 438 C 236 436, 250 418, 248 398 C 246 378, 226 366, 206 370 C 178 375, 146 372, 118 366 Z" />
+        <path d="M 114 522 C 128 578, 166 626, 216 652 C 242 665, 270 652, 278 626 C 285 604, 272 580, 250 574 C 232 569, 224 550, 230 532 C 236 514, 224 494, 204 492 C 180 490, 162 508, 156 528 C 148 542, 128 538, 114 522 Z" />
+        <path d="M 234 664 C 272 698, 326 716, 378 714 C 386 714, 390 706, 390 696 L 390 582 C 390 568, 378 558, 364 558 C 348 558, 336 572, 336 588 C 336 604, 322 616, 306 616 C 288 616, 274 602, 274 584 C 274 568, 258 558, 244 564 C 226 572, 222 596, 232 616 C 240 632, 234 650, 234 664 Z" />
+      </g>
+    </g>
+    <g id="centerAiLabel">
+      <rect x="342" y="366" width="116" height="68" rx="16" fill="#1b0c42" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="3" />
+      <text x="400" y="416" text-anchor="middle" fill="#ffffff" font-size="48" class="ai-text">AI</text>
+    </g>
+  </svg>
+  إنتاج بالذكاء الاصطناعي
+</button>
+<button class="tile" data-mode="local" style="background:#0f766e">
+  <svg id="folderSvg" class="local-folder-btn-icon" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="floorShadowGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#001d1c" stop-opacity="0.72" />
+        <stop offset="65%" stop-color="#002b29" stop-opacity="0.32" />
+        <stop offset="100%" stop-color="#003e3c" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="backFolderGrad" x1="12%" y1="10%" x2="88%" y2="92%">
+        <stop offset="0%" stop-color="#3ce8dc" />
+        <stop offset="32%" stop-color="#17c3b8" />
+        <stop offset="76%" stop-color="#05948b" />
+        <stop offset="100%" stop-color="#026b65" />
+      </linearGradient>
+      <linearGradient id="rimHighlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#b8fff9" stop-opacity="0.95" />
+        <stop offset="45%" stop-color="#4ef5e9" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#07a89e" stop-opacity="0.1" />
+      </linearGradient>
+      <linearGradient id="frontFlapGrad" x1="18%" y1="14%" x2="86%" y2="95%">
+        <stop offset="0%" stop-color="#45f0e4" />
+        <stop offset="28%" stop-color="#1ac8bd" />
+        <stop offset="72%" stop-color="#069990" />
+        <stop offset="100%" stop-color="#026862" />
+      </linearGradient>
+      <linearGradient id="glossSheenGrad" x1="15%" y1="0%" x2="65%" y2="80%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
+        <stop offset="35%" stop-color="#c4fff9" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="spineCreaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#035853" />
+        <stop offset="50%" stop-color="#2ee5d8" />
+        <stop offset="100%" stop-color="#024d48" />
+      </linearGradient>
+      <linearGradient id="paperBrightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="75%" stop-color="#f4f8f8" />
+        <stop offset="100%" stop-color="#dce7e6" />
+      </linearGradient>
+      <linearGradient id="paperShadowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e8f0ef" />
+        <stop offset="100%" stop-color="#b8cbc9" />
+      </linearGradient>
+      <linearGradient id="cavityGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#002b29" stop-opacity="0.85" />
+        <stop offset="100%" stop-color="#014d49" stop-opacity="0.15" />
+      </linearGradient>
+      <filter id="flapShadow" x="-15%" y="-15%" width="130%" height="135%">
+        <feDropShadow dx="0" dy="-6" stdDeviation="11" flood-color="#002b29" flood-opacity="0.45" />
+      </filter>
+      <filter id="homeIconShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#014743" flood-opacity="0.48" />
+      </filter>
+      <filter id="paperEdgeShadow" x="-10%" y="-15%" width="120%" height="130%">
+        <feDropShadow dx="-2" dy="-3" stdDeviation="2.5" flood-color="#034945" flood-opacity="0.22" />
+      </filter>
+    </defs>
+    <ellipse class="ground-shadow" cx="415" cy="642" rx="255" ry="52" fill="url(#floorShadowGrad)" />
+    <g id="backFolderGroup">
+      <path d="M 128 242 C 128 192, 162 158, 210 158 L 292 158 C 324 158, 344 176, 366 196 C 380 208, 398 214, 422 214 L 612 214 C 644 214, 668 236, 668 268 L 654 574 C 652 602, 632 622, 604 628 L 234 676 C 182 683, 146 650, 142 598 L 128 242 Z" fill="url(#backFolderGrad)" />
+      <path d="M 134 244 C 134 198, 166 165, 212 165 L 290 165 C 320 165, 340 182, 362 202 C 377 215, 396 221, 422 221 L 608 221 C 636 221, 658 238, 660 264" fill="none" stroke="url(#rimHighlightGrad)" stroke-width="7" stroke-linecap="round" />
+      <path class="cavity-shadow-layer" d="M 176 265 L 638 246 L 632 450 L 184 480 Z" fill="url(#cavityGrad)" />
+    </g>
+    <g id="papersStack">
+      <g class="paper-sheet-1" filter="url(#paperEdgeShadow)">
+        <path d="M 184 268 L 584 220 L 592 430 L 192 478 Z" fill="url(#paperShadowGrad)" />
+        <line x1="184" y1="268" x2="584" y2="220" stroke="#ffffff" stroke-width="2.5" opacity="0.85" />
+      </g>
+      <g class="paper-sheet-2" filter="url(#paperEdgeShadow)">
+        <path d="M 187 282 L 596 238 L 604 445 L 195 492 Z" fill="url(#paperShadowGrad)" />
+        <line x1="187" y1="282" x2="596" y2="238" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
+      </g>
+      <g class="paper-sheet-3" filter="url(#paperEdgeShadow)">
+        <path d="M 190 296 L 608 256 L 616 460 L 198 506 Z" fill="url(#paperBrightGrad)" />
+        <line x1="190" y1="296" x2="608" y2="256" stroke="#ffffff" stroke-width="3" />
+      </g>
+      <g class="paper-sheet-4" filter="url(#paperEdgeShadow)">
+        <path d="M 193 310 L 620 274 L 628 475 L 202 520 Z" fill="url(#paperBrightGrad)" />
+        <line x1="193" y1="310" x2="620" y2="274" stroke="#ffffff" stroke-width="3.2" />
+      </g>
+    </g>
+    <g id="frontFlapGroup" class="front-flap-assembly" filter="url(#flapShadow)">
+      <path d="M 128 242 L 142 598 C 146 650, 182 683, 234 676 L 252 673 C 202 678, 168 648, 164 596 L 154 388 C 153 356, 174 332, 206 328 L 196 318 C 158 323, 134 352, 135 390 L 144 596 C 148 644, 180 672, 228 666 L 196 670 C 156 675, 132 646, 128 598 Z" fill="url(#spineCreaseGrad)" />
+      <path d="M 154 392 C 154 358, 178 332, 212 328 L 648 282 C 682 278, 708 302, 706 336 L 692 558 C 690 590, 668 614, 636 619 L 234 676 C 188 682, 158 650, 156 602 Z" fill="url(#frontFlapGrad)" />
+      <path d="M 162 388 C 164 358, 184 336, 216 332 L 646 287 C 674 284, 696 302, 698 328" fill="none" stroke="url(#rimHighlightGrad)" stroke-width="8" stroke-linecap="round" />
+      <path d="M 168 388 C 172 356, 194 338, 224 334 L 565 298 C 490 365, 345 438, 166 474 Z" fill="url(#glossSheenGrad)" />
+      <g class="home-badge-group" filter="url(#homeIconShadow)">
+        <g transform="translate(446, 468) rotate(-6.2) skewX(-6)">
+          <path d="M 0 -58 L -56 -8 C -60 -4, -58 2, -52 2 L -38 2 L -38 44 C -38 50, -33 55, -27 55 L -12 55 L -12 18 C -12 13, -8 10, -3 10 L 3 10 C 8 10, 12 13, 12 18 L 12 55 L 27 55 C 33 55, 38 50, 38 44 L 38 2 L 52 2 C 58 2, 60 -4, 56 -8 L 34 -28 L 34 -48 C 34 -52, 31 -55, 27 -55 L 21 -55 C 17 -55, 14 -52, 14 -48 L 14 -45 Z" fill="#ffffff" />
+          <path d="M 0 -54 L -49 -10 L -34 -10 L 0 -41 L 34 -10 L 49 -10" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        </g>
+      </g>
+    </g>
+  </svg>
+  إنتاج محلي
+</button>
+</div>
+
+<!-- Orientation Selection Screen (Shown when clicking AI button) -->
+<div id="orient" hidden>
+<button class="tile" data-orient="horizontal" style="background:#0369a1">
+  <svg class="page-icon" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M8 16h38l10 10v22a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z"/>
+    <path d="M46 16v10h10" fill="none"/>
+    <line x1="13" y1="30" x2="38" y2="30"/>
+    <line x1="13" y1="38" x2="47" y2="38"/>
+    <line x1="13" y1="45" x2="34" y2="45"/>
+  </svg>
+  جذاذة أفقية
+</button>
+<button class="tile" data-orient="vertical" style="background:#9333EA">
+  <svg class="page-icon" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M16 6h22l10 10v40a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/>
+    <path d="M38 6v10h10" fill="none"/>
+    <line x1="20" y1="26" x2="40" y2="26"/>
+    <line x1="20" y1="34" x2="40" y2="34"/>
+    <line x1="20" y1="42" x2="40" y2="42"/>
+    <line x1="20" y1="50" x2="32" y2="50"/>
+  </svg>
+  جذاذة عمودية
+</button>
+<div style="width:100%;margin-top:4px">
+<button id="orientBack" style="background:#c2410c">↩ رجوع</button>
+</div>
+</div>
+
+<!-- Horizontal / Local Generator Card (Original untouched) -->
+<div class="card" id="form" hidden>
+<div id="top">
+<button id="keyBtn" aria-label="مفتاح Gemini">🔑</button>
+<button id="back" style="background:#c2410c">↩ رجوع</button>
+</div>
+<div id="keybox" hidden>
+<input id="key" type="password" placeholder="مفتاح Gemini API">
+<input id="model" value="gemini-3-flash-preview" dir="ltr">
+</div>
+<label id="drop">
+<span>ملف PPTX</span>
+<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M20 40H16a12 12 0 0 1-1-24 17 17 0 0 1 33 0 12 12 0 0 1 1 24H44"/><path class="arrow" d="M32 42V22M24 29l8-8 8 8"/></svg>
+<strong>حمّل PPTX</strong>
+<span id="fname">اسحب ملف PPTX هنا أو انقر للتصفح</span>
+<input id="file" type="file" accept=".pptx">
+</label>
+<button id="go">إنشاء الجذاذة</button>
+<button id="print">طباعة / حفظ PDF</button>
+<p id="msg">اختر ملف PPTX ثم اضغط «إنشاء الجذاذة».</p>
+</div>
+
+<!-- Vertical / Portrait AI Generator Card -->
+<div class="card" id="vForm" hidden>
+<div id="vTop">
+<button id="vKeyBtn" aria-label="مفتاح Gemini">🔑</button>
+<button id="vBack" style="background:#c2410c">↩ رجوع</button>
+</div>
+<div id="vKeybox" hidden>
+<input id="vKey" type="password" placeholder="مفتاح Gemini API">
+<input id="vModel" value="gemini-3-flash-preview" dir="ltr" readonly>
+</div>
+<label id="vDrop">
+<span>ملف PPTX / PDF / صورة</span>
+<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M20 40H16a12 12 0 0 1-1-24 17 17 0 0 1 33 0 12 12 0 0 1 1 24H44"/><path class="arrow" d="M32 42V22M24 29l8-8 8 8"/></svg>
+<strong>حمّل PPTX</strong>
+<span id="vFname">اسحب ملف PPTX أو PDF أو صورة هنا أو انقر للتصفح</span>
+<input id="vFile" type="file" accept=".pptx,.pdf,image/*">
+</label>
+<button id="vGo" disabled>إنشاء الجذاذة</button>
+<button id="vPrint">طباعة / حفظ PDF</button>
+<p id="vMsg">اختر ملف PPTX أو PDF أو صورة ثم اضغط «إنشاء الجذاذة».</p>
+<div id="vFeedback" hidden></div>
+</div>
+</div>
+
+<!-- Horizontal Tools & Sheet (Original untouched) -->
+<div id="panel" class="card" hidden>
+<strong>📐 حجم هذا الشكل</strong>
+<button class="x" id="xPanel" aria-label="إغلاق">×</button>
+<input id="size" type="range" min="20">
+<button id="ipull" style="background:#0369a1">⬆️ حذف الفراغ فوق</button>
+<button id="ibelow" style="background:#0369a1">⬇️ حذف الفراغ أسفل</button>
+<button id="home" style="background:#0f766e">↺ المكان الأصلي</button>
+<button id="reset">الحجم الأصلي</button>
+<button id="remove" style="background:#c2410c">حذف الشكل</button>
+<button id="close" style="background:#0369a1">تم ✓</button>
+</div>
+<div id="tools" class="card" hidden>
+<button class="x" id="xTools" aria-label="إغلاق">×</button>
+<button id="edit">✏️ تغيير</button>
+<button id="del" style="background:#DC2626">🗑️ حذف</button>
+<button id="orig" style="background:#c2410c" hidden>🖼️ الصورة الأصلية</button>
+<button id="phome" style="background:#7c3aed">↺ المكان الأصلي</button>
+<button id="pull" style="background:#0369a1">⬆️ حذف الفراغ فوق</button>
+<button id="below" style="background:#0369a1">⬇️ حذف الفراغ أسفل</button>
+<button id="done" style="background:#0f766e" hidden>تم ✓</button>
+<div id="colors"><button class="dot" data-c="#000000" style="background:#000000" title="أسود" aria-label="أسود"></button><button class="dot" data-c="#DC2626" style="background:#DC2626" title="أحمر" aria-label="أحمر"></button><button class="dot" data-c="#16A34A" style="background:#16A34A" title="أخضر" aria-label="أخضر"></button><button class="dot" data-c="#0284C7" style="background:#0284C7" title="أزرق سماوي" aria-label="أزرق سماوي"></button><button class="dot" data-c="#78350F" style="background:#78350F" title="بني" aria-label="بني"></button><button class="dot" data-c="#EA580C" style="background:#EA580C" title="برتقالي" aria-label="برتقالي"></button><button class="dot" data-c="#EC4899" style="background:#EC4899" title="وردي" aria-label="وردي"></button><button class="dot" data-c="#0D9488" style="background:#0D9488" title="أخضر مزرق" aria-label="أخضر مزرق"></button><button class="dot" data-c="#9333EA" style="background:#9333EA" title="بنفسجي" aria-label="بنفسجي"></button></div>
+</div>
+<div id="wrap"><div id="sheet" spellcheck="false"></div></div>
+
+<!-- Vertical / Portrait Preview Sheet (Hidden by default; shown ONLY after analysis completes) -->
+<div id="vWrap" hidden>
+  <div class="v-print-container">
+    <div class="v-header-box">
+      <div class="v-header-top">
+        <div>Niveau: 2&egrave;me APIC</div>
+        <div>Mati&egrave;re: Math&eacute;matiques</div>
+        <div>Fiche P&eacute;dagogique</div>
+      </div>
+      <div class="v-header-bottom">
+        <div><strong>Le&ccedil;on:</strong> ________________</div>
+        <div style="text-align:right"><strong>Professeur:</strong> ________________</div>
+      </div>
+    </div>
+
+    <table class="fiche-table">
+      <thead>
+        <tr>
+          <th class="col-seance">S&eacute;ance</th>
+          <th class="col-duree">Dur&eacute;e</th>
+          <th class="col-contenu">Contenu de la Le&ccedil;on</th>
+          <th class="col-role-ens">R&ocirc;le enseignant</th>
+          <th class="col-role-app">R&ocirc;le apprenant</th>
+          <th class="col-obs">Observation</th>
+        </tr>
+      </thead>
+      <tbody id="ficheTableBody">
+        <tr>
+          <td class="col-seance" contenteditable="true">1</td>
+          <td class="col-duree" contenteditable="true"></td>
+          <td id="cell-content-1" class="col-contenu"></td>
+          <td class="col-role-ens" contenteditable="true"></td>
+          <td class="col-role-app" contenteditable="true"></td>
+          <td class="col-obs" contenteditable="true"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const say=t=>$('msg').textContent=t;
+try{
+  const savedKey = localStorage.getItem('gkey') || localStorage.getItem('gemini_pedagogy_apikey') || '';
+  $('key').value = savedKey;
+  $('vKey').value = savedKey;
+}catch(e){}
+const kids=(n,name)=>n?[...n.children].filter(c=>!name||c.localName===name):[];
+const kid=(n,name)=>kids(n,name)[0];
+const deep=(n,name)=>n?[...n.getElementsByTagNameNS('*',name)]:[];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const val=(n,name)=>deep(n,name)[0]?.getAttribute('m:val');
+
+/* معادلات Office إلى MathML */
+function math(n){
+  const all=x=>kids(x).map(math).join('');
+  const row=name=>'<mrow>'+all(kid(n,name))+'</mrow>';
+  switch(n.localName){
+    case 'r':return (kid(n,'t')?.textContent||'').replace(/\d+(?:[.,]\d+)?|\p{L}|\s+|./gu,t=>/^\d/.test(t)?`<mn>${t}</mn>`:/^\p{L}$/u.test(t)?`<mi>${t}</mi>`:/^\s+$/.test(t)?'<mspace width="0.3em"/>':`<mo>${esc(t)}</mo>`);
+    case 'f':return `<mfrac>${row('num')}${row('den')}</mfrac>`;
+    case 'sSup':return `<msup>${row('e')}${row('sup')}</msup>`;
+    case 'sSub':return `<msub>${row('e')}${row('sub')}</msub>`;
+    case 'sSubSup':return `<msubsup>${row('e')}${row('sub')}${row('sup')}</msubsup>`;
+    case 'rad':return kid(n,'deg')?.children.length?`<mroot>${row('e')}${row('deg')}</mroot>`:`<msqrt>${row('e')}</msqrt>`;
+    case 'd':{const p=kid(n,'dPr');return `<mrow><mo>${esc(val(p,'begChr')??'(')}</mo>${kids(n,'e').map(all).join('<mo>|</mo>')}<mo>${esc(val(p,'endChr')??')')}</mo></mrow>`}
+    case 'func':return row('fName')+'<mo>&#x2061;</mo>'+row('e');
+    case 'limLow':return `<munder>${row('e')}${row('lim')}</munder>`;
+    case 'limUpp':return `<mover>${row('e')}${row('lim')}</mover>`;
+    case 'groupChr':{const c=esc(val(n,'chr')||'⏟');return val(n,'pos')==='top'?`<mover>${row('e')}<mo>${c}</mo></mover>`:`<munder>${row('e')}<mo>${c}</mo></munder>`}
+    case 'sPre':return `<mmultiscripts>${row('e')}<mprescripts/>${row('sub')}${row('sup')}</mmultiscripts>`;
+    case 'eqArr':return `<mtable columnalign="left">${kids(n,'e').map(e=>`<mtr><mtd>${all(e)}</mtd></mtr>`).join('')}</mtable>`;
+    case 'm':return kids(n,'mr').length?`<mtable>${kids(n,'mr').map(r=>`<mtr>${kids(r,'e').map(e=>`<mtd>${all(e)}</mtd>`).join('')}</mtr>`).join('')}</mtable>`:all(n);
+    case 'acc':return `<mover>${row('e')}<mo>${esc(val(n,'chr')||'^')}</mo></mover>`;
+    case 'bar':return `<mover>${row('e')}<mo>¯</mo></mover>`;
+    case 'nary':return `<msubsup><mo>${esc(val(n,'chr')||'∫')}</mo>${row('sub')}${row('sup')}</msubsup>${row('e')}`;
+    default:return /Pr$/.test(n.localName)?'':all(n);
+  }
+}
+
+const COLORS=[[/^Définitions?|^Exemples?/i,'#0284C7'],[/^Remarques?/i,'#78350F'],[/^Propriétés?/i,'#EA580C'],[/^Règles?/i,'#EC4899'],[/^Activités?/i,'#0D9488'],[/^Exercices?\s+d['’]\s*application|^Applications?/i,'#9333EA']];
+function paint(parts){
+  const text=parts.map(p=>p.t||'\u0001').join('');
+  const ranges=[];
+  if(/^\s*[IVX]+\s*[).\-–—:]/.test(text)) ranges.push([0,text.length,'#DC2626']);
+  else{
+    let at=text.match(/^[\s•\-–▪*]*/)[0].length;
+    const m=text.slice(at).match(/^(\d+|[a-zA-Z])\s*(\)|[-–](?!\s*\d))\s*/);
+    if(m)at+=m[0].length;
+    const rest=text.slice(at);
+    for(const [re,c] of COLORS){
+      const k=rest.match(re);
+      if(k){const label=rest.slice(k[0].length).match(/^[^:\u0001]{0,25}:/);ranges.push([at,at+k[0].length+(label?label[0].length:0),c]);break}
+    }
+    if(m)ranges.push([0,text.length,'#16A34A']);
+  }
+  let pos=0;
+  return parts.map(p=>{
+    const len=p.t?p.t.length:1,start=pos;pos+=len;
+    if(p.x){const r=ranges.find(r=>start>=r[0]&&start<r[1]);return `<span${r?` style="color:${r[2]}"`:''}>${p.x}</span>`}
+    if(p.m){const r=ranges.find(r=>start>=r[0]&&start<r[1]);return `<math${r?` style="color:${r[2]}"`:''}>${p.m}</math>`}
+    const cuts=[...new Set([0,len,...ranges.flatMap(r=>[r[0]-start,r[1]-start]).filter(x=>x>0&&x<len)])].sort((a,b)=>a-b);
+    return cuts.slice(1).map((end,i)=>{
+      const r=ranges.find(r=>start+cuts[i]>=r[0]&&start+cuts[i]<r[1]);
+      const s=esc(p.t.slice(cuts[i],end));
+      return `<span style="${r?'color:'+r[2]+';':''}${p.b?'font-weight:bold':''}">${s}</span>`;
+    }).join('');
+  }).join('');
+}
+
+function roman(n){let s='';for(const [v,r] of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){s+=r;n-=v}return s}
+function paragraphs(body){
+  const count={};
+  return kids(body,'p').map(p=>{
+    const parts=[];
+    const walk=n=>{
+      if(n.localName==='r'||n.localName==='fld')parts.push({t:kid(n,'t')?.textContent||'',b:kid(n,'rPr')?.getAttribute('b')==='1'});
+      else if(n.localName==='br')parts.push({t:'\n'});
+      else if(n.localName==='oMath')parts.push({m:math(n)});
+      else if(n.localName==='AlternateContent')kids(kid(n,'Choice')).forEach(walk);
+      else if(n.localName==='m'||n.localName==='oMathPara')deep(n,'oMath').forEach(o=>parts.push({m:math(o)}));
+    };
+    kids(p).forEach(walk);
+    if(!parts.some(x=>x.m||x.t.trim()))return '';
+    const pr=kid(p,'pPr'),auto=kid(pr,'buAutoNum'),lvl=pr?.getAttribute('lvl')||0;
+    if(auto){
+      const type=auto.getAttribute('type'),k=lvl+type;
+      count[k]=k in count?count[k]+1:+(auto.getAttribute('startAt')||1);
+      let n=String(count[k]);
+      if(type.startsWith('alpha'))n=String.fromCharCode((type.includes('Uc')?64:96)+count[k]);
+      if(type.startsWith('roman'))n=type.includes('Uc')?roman(count[k]):roman(count[k]).toLowerCase();
+      parts.unshift({t:n+(type.includes('Paren')?') ':'. ')});
+    }else if(kid(pr,'buChar'))parts.unshift({t:'• '});
+    return `<p style="margin-left:${lvl*16}px">${paint(parts)}</p>`;
+  }).join('');
+}
+
+/* الموضع، مع مراعاة المجموعات */
+function box(el,map){
+  const x=kid(el,'xfrm')||kid(kid(el,'spPr')||kid(el,'grpSpPr'),'xfrm');
+  const off=kid(x,'off'),ext=kid(x,'ext');
+  if(!off||!ext)return null;
+  const a=(n,k)=>+n.getAttribute(k);
+  return {x:map.x+a(off,'x')*map.sx,y:map.y+a(off,'y')*map.sy,w:a(ext,'cx')*map.sx,h:a(ext,'cy')*map.sy,fh:x.getAttribute('flipH')==='1',fv:x.getAttribute('flipV')==='1',rot:(+x.getAttribute('rot')||0)/60000,x0:x};
+}
+
+function draw(s){
+  const {x,y,w,h}=s.b,pr=kid(s.el,'spPr');
+  const color=(n,d)=>{if(kid(n,'noFill'))return 'none';const c=kid(kid(n,'solidFill'),'srgbClr');return c?'#'+c.getAttribute('val'):d};
+  const st=`fill="${color(pr,'none')}" stroke="${color(kid(pr,'ln'),s.label?'none':'#000')}" stroke-width="15000"`;
+  const g=kid(pr,'prstGeom')?.getAttribute('prst');
+  const poly=pts=>`<polygon points="${pts.map(([a,b])=>`${x+(s.b.fh?1-a:a)*w},${y+(s.b.fv?1-b:b)*h}`).join(' ')}" ${st}/>`;
+  let o='';
+  if(s.el.localName==='graphicFrame')return '';
+  if(s.img)o=`<image href="${s.img}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  else if(s.el.localName==='cxnSp'||g==='line')o=`<line x1="${s.b.fh?x+w:x}" y1="${s.b.fv?y+h:y}" x2="${s.b.fh?x:x+w}" y2="${s.b.fv?y:y+h}" ${st}/>`;
+  else if(g==='ellipse'||g==='arc')o=`<ellipse cx="${x+w/2}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}" ${st}/>`;
+  else if(g==='triangle')o=poly([[.5,0],[1,1],[0,1]]);
+  else if(g==='rtTriangle')o=poly([[0,0],[1,1],[0,1]]);
+  else if(deep(pr,'path').length){
+    for(const p of deep(pr,'path')){
+      const W=+p.getAttribute('w')||w,H=+p.getAttribute('h')||h;
+      const d=kids(p).map(c=>({moveTo:'M',lnTo:'L',cubicBezTo:'C',quadBezTo:'Q',close:'Z'}[c.localName]||'')+kids(c,'pt').map(q=>`${x+q.getAttribute('x')/W*w} ${y+q.getAttribute('y')/H*h}`).join(' ')).join('');
+      o+=`<path d="${d}" ${st}/>`;
+    }
+  }else o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${st}/>`;
+  if(s.label)o+=`<text x="${x+w/2}" y="${y+h/2}" font-size="200000" text-anchor="middle" dominant-baseline="middle">${esc(s.label)}</text>`;
+  return s.b.rot?`<g transform="rotate(${s.b.rot} ${x+w/2} ${y+h/2})">${o}</g>`:o;
+}
+
+function figures(shapes,k){
+  const M=250000,near=(a,b)=>a.x<b.x+b.w+M&&b.x<a.x+a.w+M&&a.y<b.y+b.h+M&&b.y<a.y+a.h+M;
+  let groups=[];
+  for(const s of shapes){
+    const hit=groups.filter(g=>g.some(t=>near(s.b,t.b)));
+    groups=groups.filter(g=>!hit.includes(g)).concat([[...hit.flat(),s]]);
+  }
+  return groups.map(g=>{
+    const x=Math.min(...g.map(s=>s.b.x))-1e5,y=Math.min(...g.map(s=>s.b.y))-1e5;
+    const w=Math.max(...g.map(s=>s.b.x+s.b.w))+1e5-x,h=Math.max(...g.map(s=>s.b.y+s.b.h))+1e5-y;
+    return {y,text:'[figure]',area:{x,y,w,h},html:`<svg viewBox="${x} ${y} ${w} ${h}" style="width:calc(${w/12700*k}px * var(--z,1))">${g.map(draw).join('')}</svg>`};
+  });
+}
+
+/* نفس القص المطبق على الصورة في PowerPoint */
+async function trim(src,rect){
+  const [l,t,r,b]=['l','t','r','b'].map(k=>Math.max(0,+(rect?.getAttribute(k)||0))/100000);
+  if(!(l||t||r||b))return src;
+  const img=new Image();img.src=src;await img.decode();
+  const c=document.createElement('canvas');
+  c.width=img.naturalWidth*(1-l-r);c.height=img.naturalHeight*(1-t-b);
+  c.getContext('2d').drawImage(img,img.naturalWidth*l,img.naturalHeight*t,c.width,c.height,0,0,c.width,c.height);
+  return c.toDataURL('image/png');
+}
+
+async function readPptx(file){
+  const zip=await JSZip.loadAsync(file);
+  const xml=async p=>new DOMParser().parseFromString(await zip.file(p).async('string'),'application/xml');
+  const rels=async p=>{
+    const r=p.replace(/([^/]+)$/,'_rels/$1.rels'),out={};
+    if(zip.file(r))for(const e of deep(await xml(r),'Relationship'))out[e.getAttribute('Id')]=new URL(e.getAttribute('Target'),'http://z/'+p).pathname.slice(1);
+    return out;
+  };
+  const main=await rels('ppt/presentation.xml');
+  const ids=deep(await xml('ppt/presentation.xml'),'sldId').map(s=>s.getAttribute('r:id'));
+  const size=deep(await xml('ppt/presentation.xml'),'sldSz')[0];
+  const blocks=[];
+  blocks.W=+size.getAttribute('cx');blocks.H=+size.getAttribute('cy');blocks.hidden=[];
+  let slide=0;
+  for(const id of ids){
+    const path=main[id],doc=await xml(path),rel=await rels(path),items=[],shapes=[];
+    let lastY=0;
+    const sizes=deep(doc,'rPr').map(r=>+r.getAttribute('sz')/100).filter(Boolean).sort((a,b)=>a-b);
+    const k=17/(sizes[Math.floor(sizes.length/2)]||24)*.5;
+    if(doc.documentElement.getAttribute('show')==='0')blocks.hidden.push(slide);
+    const walk=async(el,map)=>{
+      const tag=el.localName;
+      if(tag==='AlternateContent'){for(const c of kids(kid(el,'Choice')||kid(el,'Fallback')))await walk(c,map);return}
+      const b=box(el,map);
+      if(tag==='grpSp'){
+        let next=map;
+        if(b){const co=kid(b.x0,'chOff'),ce=kid(b.x0,'chExt'),sx=b.w/(+ce.getAttribute('cx')||1),sy=b.h/(+ce.getAttribute('cy')||1);next={x:b.x-co.getAttribute('x')*sx,y:b.y-co.getAttribute('y')*sy,sx,sy}}
+        for(const c of kids(el))await walk(c,next);
+        return;
+      }
+      if(!['sp','cxnSp','pic','graphicFrame'].includes(tag))return;
+      const ph=deep(el,'ph')[0]?.getAttribute('type');
+      if(['sldNum','dt','ftr'].includes(ph))return;
+      const y=b?b.y:(ph&&ph.includes('itle')?-1:lastY);lastY=y;
+      if(tag==='graphicFrame'){
+        const rows=deep(el,'tr').map(tr=>'<tr>'+kids(tr,'tc').filter(c=>!c.getAttribute('hMerge')&&!c.getAttribute('vMerge')).map(c=>`<td colspan="${c.getAttribute('gridSpan')||1}" rowspan="${c.getAttribute('rowSpan')||1}">${paragraphs(kid(c,'txBody'))}</td>`).join('')+'</tr>').join('');
+        if(rows)items.push({y,html:`<table>${rows}</table>`,text:'[tableau] '+el.textContent.slice(0,150)});
+        else if(b)shapes.push({el,b});
+        return;
+      }
+      const fill=tag==='sp'&&!el.textContent.trim()&&deep(el,'blip').length;
+      if(tag==='pic'||fill){
+        const target=rel[deep(el,'blip')[0]?.getAttribute('r:embed')];
+        if(!target||!zip.file(target))return;
+        const ext=target.split('.').pop().toLowerCase();
+        const mime={png:'png',jpg:'jpeg',jpeg:'jpeg',gif:'gif',svg:'svg+xml',bmp:'bmp'}[ext];
+        if(!mime){items.push({y,html:'<p>[صورة بصيغة غير مدعومة: '+ext+']</p>',text:'[image]'});return}
+        let src=`data:image/${mime};base64,`+await zip.file(target).async('base64');
+        src=await trim(src,deep(el,'srcRect')[0]);
+        const width=b?`style="width:calc(${b.w/12700*k}px * var(--z,1))"`:'';
+        items.push({y,html:`<img class="pic" ${width} src="${src}">`,text:'[image]',src,pw:b?b.w/12700*k:500});
+        return;
+      }
+      const body=kid(el,'txBody'),text=(body?.textContent||'').trim();
+      const isBox=kid(kid(el,'nvSpPr'),'cNvSpPr')?.getAttribute('txBox')==='1';
+      const label=text.length>0&&text.length<=4&&!ph&&!deep(el,'oMath').length;
+      if(b&&!ph&&(label||(!text&&!isBox)))shapes.push({el,b,label:label?text:''});
+      else if(text)items.push({y,html:paragraphs(body),text:text.slice(0,200)});
+    };
+    for(const c of kids(deep(doc,'spTree')[0]))await walk(c,{x:0,y:0,sx:1,sy:1});
+    blocks.push(...items.concat(figures(shapes,k)).sort((a,b)=>a.y-b.y).map(i=>({...i,slide})));
+    slide++;
+  }
+  blocks.slides=slide;
+  return blocks;
+}
+
+/* صورة على خلفية بيضاء لإرسالها إلى Gemini */
+async function jpeg(src){
+  const img=new Image();img.src=src;await img.decode();
+  const z=Math.min(3,1600/(img.naturalWidth||1600));
+  const c=document.createElement('canvas');
+  c.width=(img.naturalWidth||800)*z;c.height=(img.naturalHeight||600)*z;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.92).split(',')[1];
+}
+/* سطر منسوخ: كل ما بين $ هو LaTeX يرسمه MathJax. يرجع null عند أي خطأ */
+const TEX=/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/;
+function line(t,id){
+  const parts=[];
+  for(const bit of t.split(TEX)){
+    if(!bit)continue;
+    if(TEX.test(bit)){
+      const display=bit.startsWith('$$'),n=display?2:1;
+      const node=MathJax.tex2svg(bit.slice(n,-n),{display});
+      if(node.querySelector('[data-mml-node="merror"]'))return null;
+      parts.push({t:'',x:node.outerHTML});
+    }else{
+      if(/\\[a-zA-Z]{2,}|\$/.test(bit))return null;
+      parts.push({t:bit});
+    }
+  }
+  return `<p data-b="${id}">${paint(parts)}</p>`;
+}
+
+/* قص شكل من داخل صورة فيها نص */
+async function cut(b,box){
+  const [y1,x1,y2,x2]=box.map((v,i)=>Math.min(1000,Math.max(0,v+(i<2?-10:10)))/1000);
+  const edge={l:x1,t:y1,r:1-x2,b:1-y2};
+  const src=await trim(b.src,{getAttribute:k=>edge[k]*100000});
+  const w=((x2-x1)*(b.pw||500)/17).toFixed(2);
+  return `<img class="pic" style="width:calc(${w}em * var(--z,1))" src="${src}">`;
+}
+
+async function split(blocks,ids){
+  const ask=String.raw`Tu transcris les blocs numérotés d'une leçon de mathématiques (texte ou image).
+Traite UNIQUEMENT les images qui contiennent du texte ou des expressions mathématiques. Recopie tout, mot à mot et symbole par symbole, sans corriger, résumer, calculer ni traduire. N'oublie aucune ligne, parenthèse, signe, exposant ou fraction.
+
+FORMAT DE RÉPONSE (texte brut, pas de JSON, pas de bloc de code) :
+@@BLOC numéro
+une ligne logique par ligne
+
+MATHÉMATIQUES : toute expression en LaTeX entre $...$ (ou $$...$$ sur UNE seule ligne si elle est centrée). Exemples : $\left(\dfrac{5}{2}\right)^{-3}$, $\sqrt[3]{x+1}$, $\int_{0}^{1} x^{2}\,dx$, $\lim_{x\to+\infty} f(x)$, $\sum_{k=1}^{n} k$, $C_n^k$, $P_A(B)$, $\overrightarrow{AB}$, $\underbrace{a\times\dots\times a}_{n\text{ facteurs}}$, systèmes avec \begin{cases}...\end{cases}, matrices avec \begin{pmatrix}...\end{pmatrix}. Pas de $ autour du texte ordinaire.
+
+FIGURES : figure géométrique, courbe, schéma, organigramme, carte mentale, arbre de probabilité, tableau de signes ou de variations : ne la transcris JAMAIS (ni ses légendes). Si l'image entière est une telle figure, n'écris pas de @@BLOC pour elle. Si elle mélange texte et figure, écris à la place de la figure une seule ligne :
+@@FIG ymin xmin ymax xmax
+(entiers de 0 à 1000, englobant la figure ENTIÈRE avec toutes ses flèches et légendes).`;
+  const parts=[{text:ask}];
+  for(const i of ids){
+    parts.push({text:`Bloc ${i} : ${blocks[i].text}`});
+    if(blocks[i].src)parts.push({inline_data:{mime_type:'image/jpeg',data:await jpeg(blocks[i].src)}});
+  }
+  const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),180000); /* مهلة الطلب 3 دقائق */
+  let res;
+  try{
+    res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent($('model').value.trim())}:generateContent`,{
+      method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},
+      body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0}})
+    });
+  }catch(err){
+    throw new Error(err.name==='AbortError'?'انتهت المهلة (3 دقائق)':err.message);
+  }finally{clearTimeout(tm)}
+  const data=await res.json();
+  if(!res.ok){
+    const msg=data.error?.message||res.status;
+    if(res.status===429||data.error?.status==='RESOURCE_EXHAUSTED'||/quota|exhaust|rate\s*limit/i.test(msg)){
+      const e=new Error('QUOTA_EXHAUSTED');e.quota=true;throw e;
+    }
+    throw new Error(msg);
+  }
+  const c=data.candidates?.[0];
+  if(!c?.content?.parts||c.finishReason==='MAX_TOKENS')throw new Error('رد ناقص');
+  await apply(blocks,ids,c.content.parts.map(p=>p.text||'').join(''));
+}
+async function apply(blocks,ids,answer){
+  const chunks=answer.split(/^\s*@@BLOC\s+(\d+).*$/m);
+  for(let i=1;i<chunks.length;i+=2){
+    const id=+chunks[i],b=blocks[id];
+    if(!ids.includes(id)||!b.src)continue;
+    const done=[];
+    for(const l of chunks[i+1].split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('```'))){
+      const fig=l.match(/^@@FIG\D+(\d+)\D+(\d+)\D+(\d+)\D+(\d+)/);
+      const html=fig?(await cut(b,fig.slice(1).map(Number))).replace('<img ',`<img data-b="${id}" `):line(l,id);
+      if(html===null){done.length=0;break} /* معادلة غير سليمة: تبقى الصورة الأصلية */
+      done.push(html);
+    }
+    if(done.length){b.orig=b.html;b.html=done.join('')}
+  }
+}
+
+/* في التصميم المحلي: كل عنوان فرعي يبقى مع محتواه حتى العنوان التالي، وإلا ينتقل للصفحة الموالية */
+const SEC_RE=/^\s*(?:Remarques?|Définitions?|Exemples?|Propriétés?|Règles?|Activités?|Exercices?\s+d['’]\s*application|Applications?)/i;
+const MAIN_RE=/^\s*[IVX]+\s*[).:\-–—]/i;
+/* توحيد الحروف الخاصة (𝑬𝒙𝒆𝒎𝒑𝒍𝒆…) إلى حروف عادية قبل التعرف على العناوين */
+const plain=s=>{try{return s.normalize('NFKC')}catch(e){return s}};
+function sections(cell){
+  const els=[...cell.children];
+  const isHead=e=>e&&e.localName==='p'&&(MAIN_RE.test(plain(e.textContent))||SEC_RE.test(plain(e.textContent)));
+  let i=0;
+  while(i<els.length){
+    if(els[i].localName==='p'&&!els[i].closest('.sec')&&SEC_RE.test(plain(els[i].textContent))){
+      let j=i+1;
+      while(j<els.length&&!isHead(els[j]))j++;
+      if(j>i+1){
+        const d=document.createElement('div');d.className='sec';
+        els[i].classList.add('sec-h');els[i].before(d);d.append(...els.slice(i,j));
+        i=j;continue;
+      }
+    }
+    i++;
+  }
+}
+let shown=[];
+function render(blocks){
+  shown=blocks;
+  const rows=[];
+  blocks.forEach((b,i)=>{if(!i)rows.push('');rows[rows.length-1]+=b.html});
+  const head=['Séance','Durée','Contenu',"Rôle de l'enseignant","Rôle de l'apprenant",'Observation'];
+  const widths=[7,7,54,11,11,10];
+  $('sheet').innerHTML=`<table style="table-layout:fixed"><colgroup>${widths.map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td contenteditable="true"></td><td contenteditable="true"></td><td>${r}</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>`).join('')}</tbody></table>`;
+  for(const f of $('sheet').querySelectorAll('td img, td svg')){
+    if(f.closest('mjx-container'))continue;
+    const box=document.createElement('div');box.className='fig';
+    f.before(box);box.append(f);
+  }
+  for(const c of $('sheet').querySelectorAll('tbody td:nth-child(3)'))sections(c);
+}
+
+let mode='local';
+
+function setPrintPageOrientation(orientName) {
+  let tag = $('dynamicPageOrientation');
+  if (!tag) {
+    tag = document.createElement('style');
+    tag.id = 'dynamicPageOrientation';
+    document.head.appendChild(tag);
+  }
+  if (orientName === 'portrait') {
+    document.body.classList.add('portrait-print');
+    tag.textContent = '@page { size: A4 portrait; margin: 6mm; }';
+  } else {
+    document.body.classList.remove('portrait-print');
+    tag.textContent = '@page { size: A4 landscape; margin: 10mm 10mm 15mm; }';
+  }
+}
+
+for(const t of document.querySelectorAll('#start .tile'))t.onclick=()=>{
+  mode=t.dataset.mode;
+  $('start').hidden=true;
+  if(mode==='ai'){
+    $('orient').hidden=false;
+    $('form').hidden=true;
+    $('vForm').hidden=true;
+  }else{
+    setPrintPageOrientation('landscape');
+    $('orient').hidden=true;
+    $('form').hidden=false;
+    $('vForm').hidden=true;
+    $('keyBtn').hidden=true;$('keybox').hidden=true;
+    say('اختر ملف PPTX ثم اضغط «إنشاء الجذاذة».');
+  }
+};
+
+$('orientBack').onclick=()=>{
+  $('orient').hidden=true;
+  $('start').hidden=false;
+};
+
+for(const o of document.querySelectorAll('#orient .tile'))o.onclick=()=>{
+  const chosen=o.dataset.orient;
+  $('orient').hidden=true;
+  if(chosen==='horizontal'){
+    mode='ai';
+    setPrintPageOrientation('landscape');
+    $('form').hidden=false;
+    $('vForm').hidden=true;
+    $('keyBtn').hidden=false;$('keybox').hidden=true;
+    say('اختر ملف PPTX، والمفتاح من زر 🔑. تظهر المعاينة بعد انتهاء كل الدفعات.');
+  }else{
+    setPrintPageOrientation('portrait');
+    $('form').hidden=true;
+    $('vForm').hidden=false;
+    $('vKeybox').hidden=true;
+  }
+};
+
+$('back').onclick=()=>{
+  if($('go').disabled)return;
+  if($('sheet').innerHTML&&!confirm('ستفقد الجذاذة الحالية وتعديلاتك. متابعة؟'))return;
+  closePanel();closeTools();$('sheet').innerHTML='';
+  $('form').hidden=true;
+  if(mode==='ai'){
+    $('orient').hidden=false;
+  }else{
+    $('start').hidden=false;
+  }
+};
+
+$('keyBtn').onclick=()=>{$('keybox').hidden=!$('keybox').hidden};
+const showName=()=>{
+  const f=$('file').files[0];
+  $('drop').classList.toggle('has',!!f);
+  $('fname').textContent=f?f.name:'اسحب ملف PPTX هنا أو انقر للتصفح';
+};
+$('file').onchange=showName;
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{
+  e.preventDefault();$('drop').classList.remove('over');
+  if(!/\.pptx$/i.test(e.dataTransfer.files[0]?.name||''))return say('اختر ملفاً بصيغة PPTX.');
+  $('file').files=e.dataTransfer.files;showName();
+};
+$('go').onclick=async()=>{
+  closePanel();closeTools();
+  const file=$('file').files[0];
+  if(!file)return say('اختر ملف PPTX أولاً.');
+  if(mode==='ai'&&!$('key').value.trim()){$('keybox').hidden=false;return say('ضع مفتاح Gemini API أولاً.')}
+  $('go').disabled=true;$('sheet').innerHTML='';
+  $('sheet').style.setProperty('--z',mode==='local'?2.12:2); /* محلي: 53% من الحجم، الذكاء الاصطناعي: 50% */
+  try{
+    try{
+      localStorage.setItem('gkey',$('key').value);
+      localStorage.setItem('gemini_pedagogy_apikey',$('key').value.trim());
+      $('vKey').value=$('key').value.trim();
+    }catch(e){}
+    say('جارٍ قراءة الملف...');
+    const blocks=await readPptx(file);
+    if(!blocks.length)return say('لم أجد محتوى في هذا الملف.');
+    if(mode==='local'){render(blocks);return say('الجذاذة جاهزة.')}
+    if(!window.MathJax?.tex2svg)return say('تعذر تحميل مكتبة المعادلات، تحقق من الإنترنت.');
+    if(!$('mjx-css')){const css=MathJax.svgStylesheet();css.id='mjx-css';document.head.append(css)}
+    const failed=[],total=Math.ceil(blocks.slides/4);
+    for(let n=0;n<total;n++){
+      const list=blocks.map((b,i)=>b.slide>=n*4&&b.slide<n*4+4?i:-1).filter(i=>i>=0);
+      if(!list.length)continue;
+      say(`إرسال الدفعة ${n+1} من ${total} (الشرائح ${n*4+1}–${Math.min(n*4+4,blocks.slides)})...`);
+      for(let t=1;;t++){
+        try{await split(blocks,list);break}
+        catch(e){
+          if(e.quota){say('⚠️ نفد حد الـ API، أعد المحاولة بعد 5 ساعات.');$('go').disabled=false;return}
+          if(t===4){failed.push(n+1);break}
+          say(`تعذرت الدفعة ${n+1}، محاولة جديدة بعد ${t*3} ثوانٍ...`);
+          await new Promise(r=>setTimeout(r,t*3000));
+        }
+      }
+    }
+    render(blocks);
+    say(failed.length?`تنبيه: لم تُقرأ الدفعات ${failed.join('، ')} وبقيت صوراً. أعد المحاولة بعد قليل.`:'الجذاذة جاهزة.');
+  }catch(e){say('حدث خطأ: '+e.message)}
+  finally{$('go').disabled=false}
+};
+let pic=null;
+const closePanel=()=>{pic?.classList.remove('sel');pic=null;$('panel').hidden=true};
+$('sheet').addEventListener('click',e=>{
+  const hit=e.target.closest('mjx-container')?null:e.target.closest('img,svg');
+  if(!hit)return closePanel();
+  closePanel();pic=hit;
+  if(!('orig' in pic.dataset))pic.dataset.orig=pic.getAttribute('style')||'';
+  const cell=pic.closest('td');
+  $('size').max=cell.clientWidth-10;
+  $('size').value=pic.getBoundingClientRect().width;
+  pic.classList.add('sel');$('panel').hidden=false;
+});
+$('size').oninput=e=>{if(pic)pic.style.width=`calc(${e.target.value/(+$('sheet').style.getPropertyValue('--z')||2)}px * var(--z,1))`};
+$('reset').onclick=()=>{if(pic){const {left,top,position,zIndex}=pic.style;pic.setAttribute('style',pic.dataset.orig);Object.assign(pic.style,{left,top,position,zIndex});$('size').value=pic.getBoundingClientRect().width}};
+$('remove').onclick=()=>{pic?.remove();closePanel()};
+$('close').onclick=closePanel;
+$('xPanel').onclick=closePanel;
+let para=null;
+const closeTools=()=>{
+  para?.classList.remove('sel');para?.removeAttribute('contenteditable');para=null;
+  $('tools').hidden=true;
+};
+$('sheet').addEventListener('click',e=>{
+  const hit=e.target.closest('p');
+  if(hit&&(hit===para||hit.closest('[contenteditable]')))return;
+  closeTools();
+  if(!hit)return;
+  closePanel();para=hit;para.classList.add('sel');
+  $('edit').hidden=$('del').hidden=false;$('done').hidden=true;$('tools').hidden=false;
+  $('orig').hidden=!para.dataset.b;
+});
+$('edit').onclick=()=>{
+  para.contentEditable='true';para.focus();
+  getSelection().selectAllChildren(para);getSelection().collapseToEnd();
+  $('edit').hidden=$('del').hidden=true;$('done').hidden=false;
+};
+$('del').onclick=()=>{if(confirm('حذف هذه الفقرة؟')){para.remove();closeTools()}};
+$('done').onclick=closeTools;
+$('orig').onclick=()=>{
+  const id=para.dataset.b,all=[...$('sheet').querySelectorAll(`[data-b="${id}"]`)].map(e=>e.closest('.fig')||e);
+  const box=document.createElement('div');box.innerHTML=shown[id].orig;
+  const img=box.firstElementChild,fig=document.createElement('div');fig.className='fig';fig.append(img);
+  all[0].before(fig);
+  for(const p of all)p.remove();
+  closeTools();
+};
+$('xTools').onclick=closeTools;
+$('colors').onclick=e=>{
+  const c=e.target.dataset.c;
+  if(!c||!para)return;
+  para.querySelectorAll('*').forEach(x=>x.style.color='');
+  para.style.color=c;
+};
+/* التحريك بالإصبع: انقر العنصر لتحديده ثم اسحبه. الإزاحة تُحفظ في العنصر فتُطبع كما هي */
+let drag=null;
+$('sheet').addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.sel');
+  if(!el||el.isContentEditable)return;
+  e.preventDefault();
+  drag={el,id:e.pointerId,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left)||0,t:parseFloat(el.style.top)||0};
+  el.setPointerCapture(e.pointerId);
+});
+$('sheet').addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  Object.assign(drag.el.style,{position:'relative',zIndex:2,left:drag.l+e.clientX-drag.x+'px',top:drag.t+e.clientY-drag.y+'px'});
+});
+for(const ev of ['pointerup','pointercancel'])$('sheet').addEventListener(ev,()=>drag=null);
+$('sheet').addEventListener('dragstart',e=>e.preventDefault());
+const goHome=el=>{if(el)Object.assign(el.style,{position:'',zIndex:'',left:'',top:''})};
+$('home').onclick=()=>{goHome(pic);if(pic)(pic.closest('.fig')||pic).style.marginTop=''};
+$('phome').onclick=()=>{goHome(para);if(para)para.style.marginTop=para.style.marginBottom=''};
+/* حذف الفراغ: يرفع العنصر حتى آخر محتوى ظاهر فوقه (مع مراعاة العناصر المحركة) */
+const around=(el,flag)=>[...el.closest('#sheet > table > tbody > tr > td').querySelectorAll('p,img,svg,table')]
+  .filter(e=>e!==el&&!e.closest('mjx-container')&&!e.contains(el)&&!el.contains(e)&&(el.compareDocumentPosition(e)&flag)&&e.getBoundingClientRect().height);
+function pullUp(el){
+  if(!el)return;
+  for(let n=0;n<3;n++){
+    const top=el.getBoundingClientRect().top;
+    const above=around(el,Node.DOCUMENT_POSITION_PRECEDING).map(e=>e.getBoundingClientRect()).filter(r=>r.top<top);
+    if(!above.length)return;
+    const gap=top-Math.max(...above.map(r=>r.bottom))-6;
+    if(gap<1)return;
+    const box=el.closest('.fig')||el; /* الهامش على إطار الشكل ليصعد ما بعده معه */
+    box.style.marginTop=(parseFloat(getComputedStyle(box).marginTop)||0)-gap+'px';
+  }
+}
+/* أسفل: يرفع أقرب عنصر تحت المحدد */
+function pullBelow(el){
+  if(!el)return;
+  const bottom=el.getBoundingClientRect().bottom,y=e=>e.getBoundingClientRect().top;
+  pullUp(around(el,Node.DOCUMENT_POSITION_FOLLOWING).filter(e=>y(e)>=bottom-1).sort((a,b)=>y(a)-y(b))[0]);
+}
+$('pull').onclick=()=>pullUp(para);
+$('below').onclick=()=>pullBelow(para);
+$('ipull').onclick=()=>pullUp(pic);
+$('ibelow').onclick=()=>pullBelow(pic);
+$('print').onclick=()=>{setPrintPageOrientation('landscape');window.print();};
+
+(function initBrainNodes(){
+  const SVG_NS='http://www.w3.org/2000/svg';
+  const nodesGroup=$('nodesGroup');
+  if(!nodesGroup)return;
+  const leftNodes=[
+    {x:265,y:333,r:5.5,delay:0.0},
+    {x:230,y:262,r:5.0,delay:0.35},
+    {x:328,y:294,r:5.5,delay:0.7},
+    {x:282,y:198,r:4.8,delay:1.05},
+    {x:340,y:192,r:5.0,delay:1.4},
+    {x:222,y:352,r:5.0,delay:0.2},
+    {x:262,y:477,r:5.5,delay:0.55},
+    {x:222,y:554,r:5.0,delay:0.9},
+    {x:332,y:514,r:5.5,delay:1.25},
+    {x:282,y:622,r:4.8,delay:1.6},
+    {x:345,y:630,r:5.0,delay:0.45},
+    {x:210,y:462,r:5.0,delay:0.8},
+    {x:352,y:375,r:4.5,delay:0.15},
+    {x:352,y:435,r:4.5,delay:1.15}
+  ];
+  function makeNode(cx,cy,r,delay){
+    const g=document.createElementNS(SVG_NS,'g');
+    const halo=document.createElementNS(SVG_NS,'circle');
+    halo.setAttribute('cx',cx);halo.setAttribute('cy',cy);halo.setAttribute('r',r*2.2);
+    halo.setAttribute('fill','#38bdf8');halo.setAttribute('class','circuit-node-halo');
+    halo.style.animationDelay=`${delay}s`;
+    const core=document.createElementNS(SVG_NS,'circle');
+    core.setAttribute('cx',cx);core.setAttribute('cy',cy);core.setAttribute('r',r);
+    core.setAttribute('fill','#7dd3fc');core.setAttribute('filter','url(#nodeGlowFilter)');
+    core.setAttribute('class','circuit-node-core');core.style.animationDelay=`${delay}s`;
+    const center=document.createElementNS(SVG_NS,'circle');
+    center.setAttribute('cx',cx);center.setAttribute('cy',cy);center.setAttribute('r',Math.max(2,r*0.42));
+    center.setAttribute('fill','#ffffff');
+    g.append(halo,core,center);
+    return g;
+  }
+  nodesGroup.innerHTML='';
+  leftNodes.forEach(pt=>{
+    nodesGroup.appendChild(makeNode(pt.x,pt.y,pt.r,pt.delay));
+    nodesGroup.appendChild(makeNode(800-pt.x,pt.y,pt.r,pt.delay+0.3));
+  });
+})();
+
+/* =========================================================================
+   VERTICAL / PORTRAIT AI GENERATOR LOGIC (4-slide batches, 4-min silent retry,
+   Propriété & Activité highlighting, geometric figure preservation)
+   ========================================================================= */
+(function initVerticalPortraitGenerator() {
+  const V_BATCH_SIZE = 4;
+  const V_GEMINI_MODEL = 'gemini-3-flash-preview';
+  const V_MAX_BATCH_WAIT_MS = 4 * 60 * 1000; // 4 minutes silent retry & timeout
+
+  const PEDAGOGICAL_PALETTE = [
+    { label: 'Rouge', color: '#DC2626', className: 'ped-roman-title' },
+    { label: 'Vert', color: '#16A34A', className: 'ped-green-item' },
+    { label: 'Bleu ciel', color: '#0284C7', className: 'ped-def-ex' },
+    { label: 'Marron', color: '#78350F', className: 'ped-rem' },
+    { label: 'Orange', color: '#EA580C', className: 'ped-prop' },
+    { label: 'Rose', color: '#EC4899', className: 'ped-rule' },
+    { label: 'Vert-bleu', color: '#0D9488', className: 'ped-act' },
+    { label: 'Violet', color: '#9333EA', className: 'ped-app' },
+    { label: 'Noir', color: '#000000', className: 'ped-normal' }
+  ];
+
+  let vCurrentFile = null;
+  let vPdfArrayBuffer = null;
+
+  function vSay(txt) {
+    $('vMsg').textContent = txt;
+  }
+
+  function vShowFeedback(msg, type) {
+    const fb = $('vFeedback');
+    fb.hidden = false;
+    fb.className = type === 'error' ? 'err' : type === 'success' ? 'ok' : 'warn';
+    fb.textContent = msg;
+  }
+
+  function vHideFeedback() {
+    $('vFeedback').hidden = true;
+  }
+
+  function getVApiKey() {
+    const k = ($('vKey').value || $('key').value || '').trim();
+    return k;
+  }
+
+  function syncApiKeysFromVertical() {
+    const k = ($('vKey').value || '').trim();
+    $('key').value = k;
+    try {
+      localStorage.setItem('gkey', k);
+      localStorage.setItem('gemini_pedagogy_apikey', k);
+    } catch (_e) {}
+  }
+
+  $('vKeyBtn').onclick = () => {
+    $('vKeybox').hidden = !$('vKeybox').hidden;
+    if (!$('vKeybox').hidden) {
+      $('vKey').focus();
+    }
+  };
+
+  $('vKey').addEventListener('input', syncApiKeysFromVertical);
+
+  $('vBack').onclick = () => {
+    if ($('vGo').disabled && vCurrentFile) {
+      // Allow back only when not actively processing
+    }
+    if (!$('vWrap').hidden && $('cell-content-1').innerHTML.trim() && !confirm('ستفقد الجذاذة الحالية وتعديلاتك. متابعة؟')) {
+      return;
+    }
+    $('vWrap').hidden = true;
+    $('cell-content-1').innerHTML = '';
+    vHideFeedback();
+    $('vForm').hidden = true;
+    $('orient').hidden = false;
+  };
+
+  async function handleVFile(file) {
+    if (!file) return;
+    vCurrentFile = file;
+    vPdfArrayBuffer = null;
+    vHideFeedback();
+
+    $('vDrop').classList.add('has');
+    $('vFname').textContent = file.name;
+    $('vGo').disabled = false;
+    vSay('الملف جاهز للتحليل (4 شرائح في كل دفعة).');
+
+    const lower = file.name.toLowerCase();
+    if (file.type === 'application/pdf' || lower.endsWith('.pdf')) {
+      vPdfArrayBuffer = await file.arrayBuffer();
+    }
+  }
+
+  $('vFile').onchange = e => handleVFile(e.target.files && e.target.files[0]);
+  $('vDrop').ondragover = e => { e.preventDefault(); $('vDrop').classList.add('over'); };
+  $('vDrop').ondragleave = () => $('vDrop').classList.remove('over');
+  $('vDrop').ondrop = e => {
+    e.preventDefault();
+    $('vDrop').classList.remove('over');
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    $('vFile').files = e.dataTransfer.files;
+    handleVFile(f);
+  };
+
+  $('vPrint').onclick = () => {
+    setPrintPageOrientation('portrait');
+    window.print();
+  };
+
+  $('vGo').onclick = async () => {
+    if (!vCurrentFile) {
+      vShowFeedback('يرجى اختيار ملف PPTX أو PDF أو صورة أولاً.', 'error');
+      return;
+    }
+    const apiKey = getVApiKey();
+    if (!apiKey) {
+      $('vKeybox').hidden = false;
+      vShowFeedback('يرجى إدخال مفتاح Gemini API أولاً من زر 🔑.', 'error');
+      return;
+    }
+    syncApiKeysFromVertical();
+
+    // Hide preview table until analysis completes
+    $('vWrap').hidden = true;
+    vHideFeedback();
+    $('vGo').disabled = true;
+    vSay('جاري تحضير الشرائح...');
+    vLastWarn = '';
+
+    try {
+      const lowerName = vCurrentFile.name.toLowerCase();
+      if (lowerName.endsWith('.pptx') || vCurrentFile.type.includes('presentation')) {
+        await processVPPTXInBatches(vCurrentFile, apiKey);
+      } else if (vCurrentFile.type === 'application/pdf' || lowerName.endsWith('.pdf')) {
+        await processVPDFInBatches(apiKey);
+      } else if (vCurrentFile.type.startsWith('image/')) {
+        await processVSingleImage(vCurrentFile, apiKey);
+      } else {
+        throw new Error('صيغة الملف غير مدعومة. استخدم PPTX أو PDF أو صورة.');
+      }
+
+      vSay('تم إنشاء الجذاذة بنجاح! ✅');
+      if (vLastWarn) vShowFeedback(vLastWarn, 'warn');
+      else vShowFeedback('تم استخراج جميع العناصر (الأنشطة، الخاصيات، التعاريف...) بنجاح.', 'success');
+
+      // Reveal portrait preview table ONLY after analysis finishes
+      setPrintPageOrientation('portrait');
+      $('vWrap').hidden = false;
+      $('vWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      vSay('توقفت العملية بسبب خطأ.');
+      vShowFeedback('خطأ : ' + (err && err.message ? err.message : 'فشلت المعالجة'), 'error');
+    } finally {
+      $('vGo').disabled = false;
+    }
+  };
+
+  function decodeXmlEntities(str) {
+    return (str || '')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'");
+  }
+
+  function extractParagraphsFromSlideXml(xmlText) {
+    const paragraphs = [];
+    const pRegex = /<a:p\b[^>]*>([\s\S]*?)<\/a:p>/g;
+    let pMatch;
+    while ((pMatch = pRegex.exec(xmlText)) !== null) {
+      const pBody = pMatch[1];
+      const tRegex = /<a:t\b[^>]*>([\s\S]*?)<\/a:t>/g;
+      let tMatch;
+      let line = '';
+      while ((tMatch = tRegex.exec(pBody)) !== null) {
+        line += decodeXmlEntities(tMatch[1]);
+      }
+      const cleanLine = line.replace(/\s+/g, ' ').trim();
+      if (cleanLine) {
+        paragraphs.push(cleanLine);
+      }
+    }
+    return paragraphs;
+  }
+
+  function getSlideNumberFromPath(slidePath) {
+    const m = slidePath.match(/slide(\d+)\.xml$/i);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function guessMimeFromMediaPath(mediaPath) {
+    const lower = (mediaPath || '').toLowerCase();
+    if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+    if (lower.endsWith('.gif')) return 'image/gif';
+    if (lower.endsWith('.webp')) return 'image/webp';
+    if (lower.endsWith('.svg')) return 'image/svg+xml';
+    if (lower.endsWith('.emf') || lower.endsWith('.wmf')) return 'image/x-emf';
+    return 'image/png';
+  }
+
+  function resolveZipMediaTarget(zip, rawTarget, baseDir) {
+    if (!rawTarget) return null;
+    let cleaned = String(rawTarget).trim();
+    if (/^(?:https?:|data:|mailto:)/i.test(cleaned)) return null;
+    cleaned = cleaned.replace(/^\/+/, '');
+
+    const candidates = [];
+    if (/^ppt\//i.test(cleaned)) {
+      candidates.push(cleaned);
+    } else if (/^\.\.\//.test(cleaned)) {
+      candidates.push(cleaned.replace(/^(\.\.\/)+/, 'ppt/'));
+    } else {
+      const prefix = (baseDir || 'ppt/slides').replace(/\/+$/, '');
+      candidates.push(`${prefix}/${cleaned}`);
+      candidates.push(`ppt/${cleaned}`);
+    }
+
+    for (const cand of candidates) {
+      const normalized = cand.replace(/\/+/g, '/');
+      if (zip.files[normalized] && !zip.files[normalized].dir) return normalized;
+      const lowerTarget = normalized.toLowerCase();
+      const matchedKey = Object.keys(zip.files).find(k => !zip.files[k].dir && k.toLowerCase() === lowerTarget);
+      if (matchedKey) return matchedKey;
+    }
+    return null;
+  }
+
+  async function parseVPPTXStructure(file) {
+    const zip = await JSZip.loadAsync(file);
+    const slidePaths = Object.keys(zip.files)
+      .filter(path => /^ppt\/slides\/slide\d+\.xml$/i.test(path))
+      .sort((a, b) => getSlideNumberFromPath(a) - getSlideNumberFromPath(b));
+
+    const slides = [];
+    for (const slidePath of slidePaths) {
+      const slideNum = getSlideNumberFromPath(slidePath);
+      const slideXml = await zip.files[slidePath].async('string');
+      const paragraphs = extractParagraphsFromSlideXml(slideXml);
+
+      const relMap = {};
+      const relatedXmlParts = [slideXml];
+      const slideRelsPath = `ppt/slides/_rels/slide${slideNum}.xml.rels`;
+
+      if (zip.files[slideRelsPath]) {
+        const relXml = await zip.files[slideRelsPath].async('string');
+        relatedXmlParts.push(relXml);
+        const relRegex = /<Relationship\b[^>]*Id=["']([^"']+)["'][^>]*Target=["']([^"']+)["'][^>]*>/gi;
+        let relMatch;
+        while ((relMatch = relRegex.exec(relXml)) !== null) {
+          const rId = relMatch[1];
+          const rawTarget = relMatch[2];
+          const resolvedMedia = resolveZipMediaTarget(zip, rawTarget, 'ppt/slides');
+          if (resolvedMedia && /\.(png|jpe?g|gif|webp|svg|emf|wmf)$/i.test(resolvedMedia)) {
+            relMap[rId] = resolvedMedia;
+          }
+          if (resolvedMedia && /\.(xml|rels)$/i.test(resolvedMedia) && zip.files[resolvedMedia]) {
+            relatedXmlParts.push(await zip.files[resolvedMedia].async('string'));
+          }
+        }
+      }
+
+      const chartOrDiagMatches = slideXml.match(/(?:charts\/chart\d+\.xml|diagrams\/[A-Za-z0-9_.-]+\.xml)/gi) || [];
+      for (const partMatch of chartOrDiagMatches) {
+        const resolvedPart = resolveZipMediaTarget(zip, partMatch, 'ppt/slides');
+        if (resolvedPart && zip.files[resolvedPart]) {
+          relatedXmlParts.push(await zip.files[resolvedPart].async('string'));
+          const subRels = resolvedPart.replace(/\/([^/]+)$/, '/_rels/$1.rels');
+          if (zip.files[subRels]) {
+            const subRelXml = await zip.files[subRels].async('string');
+            relatedXmlParts.push(subRelXml);
+            const subRelRegex = /<Relationship\b[^>]*Id=["']([^"']+)["'][^>]*Target=["']([^"']+)["'][^>]*>/gi;
+            let sMatch;
+            while ((sMatch = subRelRegex.exec(subRelXml)) !== null) {
+              const mPath = resolveZipMediaTarget(zip, sMatch[2], resolvedPart.replace(/\/[^/]+$/, ''));
+              if (mPath && /\.(png|jpe?g|gif|webp|svg|emf|wmf)$/i.test(mPath)) {
+                relMap[sMatch[1]] = mPath;
+              }
+            }
+          }
+        }
+      }
+
+      const combinedSlideXml = relatedXmlParts.join('\n');
+      const orderedMediaTargets = [];
+      const blipRegex = /(?:r:(?:embed|link)|embed|link)=["']([^"']+)["']/gi;
+      let blipMatch;
+      while ((blipMatch = blipRegex.exec(combinedSlideXml)) !== null) {
+        const target = relMap[blipMatch[1]];
+        if (target && zip.files[target] && orderedMediaTargets.indexOf(target) === -1) {
+          orderedMediaTargets.push(target);
+        }
+      }
+
+      const directMediaRegex = /(?:ppt\/)?media\/([A-Za-z0-9_.-]+\.(?:png|jpe?g|gif|webp|svg|emf|wmf))/gi;
+      let directMatch;
+      while ((directMatch = directMediaRegex.exec(combinedSlideXml)) !== null) {
+        const mPath = resolveZipMediaTarget(zip, `ppt/media/${directMatch[1]}`, 'ppt');
+        if (mPath && zip.files[mPath] && orderedMediaTargets.indexOf(mPath) === -1) {
+          orderedMediaTargets.push(mPath);
+        }
+      }
+
+      const mediaItems = [];
+      for (let idx = 0; idx < orderedMediaTargets.length; idx++) {
+        const targetPath = orderedMediaTargets[idx];
+        const mimeType = guessMimeFromMediaPath(targetPath);
+        const b64 = await zip.files[targetPath].async('base64');
+        mediaItems.push({
+          id: `S${slideNum}_FIG${idx + 1}`,
+          mimeType,
+          dataUrl: `data:${mimeType};base64,${b64}`
+        });
+      }
+
+      slides.push({
+        slideNumber: slideNum,
+        paragraphs,
+        mediaItems
+      });
+    }
+
+    return slides;
+  }
+
+  /* =========================================================================
+     القارئ الذكي لملفات PPTX (عمودي): ترتيب الشرائح الحقيقي، ترتيب الأشكال حسب موضعها،
+     نصوص ومعادلات إلى LaTeX، وقص الأشكال والخطاطات فقط
+     ========================================================================= */
+  const V_TEX = /(\$\$[\s\S]+?\$\$|\$[^$]+\$)/;
+  const V_MATHY = /[∫√∑∏²³¹⁰⁴-⁹₀-₉πθαβγλμσφωΔ∞≤≥≠≈∈∉∪∩⊂→⇒⇔↔°×÷±∂′]|\^|_\{|\blim\b|\bln\b|\blog\b|\bsin\b|\bcos\b|\btan\b|\bf\s*\(|\d\s*\/\s*\d/i;
+  let vLastWarn = '';
+
+  const V_SMART_PROMPT = String.raw`Tu transcris des blocs numérotés extraits d'un PowerPoint de mathématiques. Chaque bloc est soit un TEXTE (qui peut contenir du MathML ou des symboles Unicode), soit une IMAGE.
+OBJECTIF : récupérer 100 % du texte et de TOUTES les expressions mathématiques, dans l'ordre de lecture (haut vers bas, gauche vers droite). Recopie mot à mot et symbole par symbole, sans omettre, résumer, corriger, calculer ni traduire. N'oublie aucune ligne, parenthèse, signe, exposant, indice ou fraction.
+
+FORMAT DE RÉPONSE (texte brut, pas de JSON, pas de bloc de code) :
+@@BLOC numéro
+une ligne logique par ligne
+
+MATHÉMATIQUES : toute expression, même courte (x, f(x), 2x+1), en LaTeX entre $...$ (ou $$...$$ sur UNE seule ligne si elle est centrée seule). Exemples : $\dfrac{a}{b}$ (fraction avec barre horizontale), $\left(\dfrac{5}{2}\right)^{-3}$, $a^{n}$, $a_{n}$, $\sqrt{x}$, $\sqrt[3]{x+1}$, $\int_{0}^{1} x^{2}\,dx$, $\lim_{x\to+\infty} f(x)$, $\sum_{k=1}^{n} k$, $f(x)=\dfrac{x+1}{x-2}$, $\ln x$, $e^{x}$, $\sin x$, $|x|$, $\overrightarrow{AB}$, $\vec{u}$, $]-\infty;2]$, $\mathbb{R}$, $\neq$, $\leq$, $\geq$, $\times$, $\div$, $\pi$, $C_n^k$, $P(A\cap B)$, systèmes avec \begin{cases}...\end{cases}, matrices avec \begin{pmatrix}...\end{pmatrix}.
+Une ligne qui mélange texte et formules reste UNE ligne : texte normal hors des $, formules dans $...$. N'écris jamais de commande LaTeX en dehors de $...$.
+Conserve tels quels les numérotations et marqueurs (I), II-, 1), 2-, a), b-, puces) et les mots Définition, Exemple, Remarque, Propriété, Règle, Activité, Exercice d'application (la mise en couleur est faite ailleurs : ne mets aucune balise).
+Si un bloc TEXTE contient du MathML, convertis-le en LaTeX dans la phrase.
+TABLEAUX de données : une ligne par rangée, cellules séparées par " | ".
+
+FIGURES : seules les figures géométriques, courbes dans un repère, schémas, diagrammes, organigrammes, arbres de probabilité, tableaux de signes ou de variations (dessinés) ne sont JAMAIS transcrits (ni leurs légendes). Si l'image entière est une telle figure, n'écris AUCUN @@BLOC pour elle. Si elle mélange texte et figure, écris à la place de la figure, à sa position dans l'ordre de lecture, une seule ligne :
+@@FIG ymin xmin ymax xmax
+(entiers de 0 à 1000, englobant la figure ENTIÈRE avec ses flèches, points et légendes).
+Les formules, équations, fractions, intégrales, racines, puissances, limites et fonctions ne sont PAS des figures : transcris-les toujours.`;
+
+  function vKind(b) {
+    if (b.src) return 'img';
+    if (b.text === '[figure]') return 'svg';
+    if (/^\s*<table/i.test(b.html || '')) return 'table';
+    if (b.text === '[image]') return 'badimg';
+    return 'text';
+  }
+
+  /* أسطر الكتلة. keepMath=true يترك MathML ليحوله Gemini إلى LaTeX */
+  function vBlockLines(b, keepMath) {
+    const div = document.createElement('div');
+    div.innerHTML = b.html || '';
+    div.querySelectorAll('math').forEach(m => {
+      m.replaceWith(document.createTextNode(keepMath ? ' ' + m.outerHTML + ' ' : ' ' + (m.textContent || '') + ' '));
+    });
+    const table = div.querySelector('table');
+    let lines = [];
+    if (table) {
+      table.querySelectorAll('tr').forEach(tr => {
+        const cells = Array.from(tr.children).map(td => (td.textContent || '').replace(/\s+/g, ' ').trim());
+        if (cells.some(Boolean)) lines.push(cells.join(' | '));
+      });
+    } else {
+      const ps = div.querySelectorAll('p');
+      if (ps.length) ps.forEach(p => lines.push((p.textContent || '').replace(/\s+/g, ' ').trim()));
+      else lines.push((div.textContent || '').replace(/\s+/g, ' ').trim());
+    }
+    return lines.filter(Boolean);
+  }
+
+  function vSvgToDataUrl(html) {
+    const d = document.createElement('div');
+    d.innerHTML = html || '';
+    const svg = d.querySelector('svg');
+    if (!svg) return null;
+    const vb = (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+    const ratio = vb[2] > 0 && vb[3] > 0 ? vb[3] / vb[2] : 1;
+    svg.removeAttribute('style');
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    svg.setAttribute('width', '800');
+    svg.setAttribute('height', String(Math.max(40, Math.round(800 * ratio))));
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML);
+  }
+
+  async function vCrop(b, box) {
+    const v = box.map((n, i) => Math.min(1000, Math.max(0, n + (i < 2 ? -10 : 10))) / 1000);
+    const [y1, x1, y2, x2] = v;
+    if (x2 - x1 < 0.02 || y2 - y1 < 0.02) throw new Error('bad box');
+    const edge = { l: x1, t: y1, r: 1 - x2, b: 1 - y2 };
+    return await trim(b.src, { getAttribute: k => edge[k] * 100000 });
+  }
+
+  function vTexOk(line) {
+    if (!(window.MathJax && MathJax.tex2svg)) return true;
+    for (const bit of line.split(V_TEX)) {
+      if (!bit) continue;
+      if (V_TEX.test(bit)) {
+        const dsp = bit.startsWith('$$'), n = dsp ? 2 : 1;
+        try {
+          const node = MathJax.tex2svg(bit.slice(n, -n), { display: dsp });
+          if (node.querySelector('[data-mml-node="merror"]')) return false;
+        } catch (_e) { return false; }
+      } else if (/\\[a-zA-Z]{2,}/.test(bit) || /\$/.test(bit)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  const vLineHtml = l => `<div class="lesson-line">${escapeHtmlText(l)}</div>`;
+  const vSleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function vAskGemini(parts, apiKey) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${V_GEMINI_MODEL}:generateContent`;
+    const body = JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0, maxOutputTokens: 32768 } });
+    const deadline = Date.now() + V_MAX_BATCH_WAIT_MS;
+    const busy = 'الخادم مزدحم حالياً، تم إلغاء الطلب بعد انقضاء 4 دقائق.';
+    let delay = 4000;
+    while (true) {
+      const left = deadline - Date.now();
+      if (left <= 0) throw new Error(busy);
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), Math.min(180000, left));
+      let res, data;
+      try {
+        res = await fetch(endpoint, { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body });
+        data = await res.json().catch(() => null);
+      } catch (e) {
+        clearTimeout(tm);
+        if (Date.now() + delay >= deadline) throw new Error(busy);
+        await vSleep(delay); delay = Math.min(delay + 2000, 8000);
+        continue;
+      }
+      clearTimeout(tm);
+      const err = data && data.error;
+      if (!res.ok || err) {
+        const msg = (err && err.message) || ('HTTP ' + res.status);
+        if (isHighDemandOrTransientError(res.status, msg) && Date.now() + delay < deadline) {
+          await vSleep(delay); delay = Math.min(delay + 2000, 8000);
+          continue;
+        }
+        throw new Error(msg);
+      }
+      const c = data && data.candidates && data.candidates[0];
+      if (c && c.finishReason === 'MAX_TOKENS') { const e = new Error('رد ناقص'); e.truncated = true; throw e; }
+      if (!c || !c.content || !c.content.parts) throw new Error('رد فارغ من Gemini');
+      return c.content.parts.map(p => p.text || '').join('');
+    }
+  }
+
+  async function vRunItems(items, blocks, apiKey, answers) {
+    const parts = [{ text: V_SMART_PROMPT }];
+    for (const i of items) {
+      const b = blocks[i], k = vKind(b);
+      if (k === 'img') {
+        parts.push({ text: `Bloc ${i} (diapositive ${b.slide + 1}) : IMAGE` });
+        parts.push({ inline_data: { mime_type: 'image/jpeg', data: await jpeg(b.src) } });
+      } else {
+        parts.push({ text: `Bloc ${i} (diapositive ${b.slide + 1}) : TEXTE\n` + vBlockLines(b, true).join('\n') });
+      }
+    }
+    let answer;
+    try {
+      answer = await vAskGemini(parts, apiKey);
+    } catch (e) {
+      if (e.truncated && items.length > 1) {
+        const h = items.length >> 1;
+        await vRunItems(items.slice(0, h), blocks, apiKey, answers);
+        await vRunItems(items.slice(h), blocks, apiKey, answers);
+        return;
+      }
+      throw e;
+    }
+    const chunks = answer.split(/^\s*@@BLOC\s+(\d+).*$/m);
+    for (let n = 1; n < chunks.length; n += 2) {
+      const id = +chunks[n];
+      if (!items.includes(id)) continue;
+      const lines = chunks[n + 1].split('\n').map(x => x.trim()).filter(x => x && !x.startsWith('```'));
+      if (lines.length) answers.set(id, lines);
+    }
+  }
+
+  /* دمج المعادلات القصيرة المنفصلة داخل الجملة التي تنتمي إليها: Soit [a] un nombre ... */
+  function vMergeInline(items) {
+    const MATH_ONLY = /^\$\$?[^$]+\$\$?$/;
+    const CONT = /^[a-zàâäçéèêëîïôöûùüÿœ,;.:)\]!?]/;
+    const PUNCT = /^[,;.:)\]!?]/;
+    const inl = m => m.startsWith('$$') ? '$' + m.slice(2, -2).trim() + '$' : m;
+    const res = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (it.l !== undefined && MATH_ONLY.test(it.l.trim())) {
+        const nx = items[i + 1], pv = res[res.length - 1];
+        const nt = nx && nx.l !== undefined ? nx.l.trim() : '';
+        if (pv && pv.l !== undefined && (nt.length > 2 || nt === ':' || nt === '.') && CONT.test(nt)) {
+          if (MATH_ONLY.test(pv.l.trim())) pv.l = inl(pv.l.trim());
+          pv.l = pv.l + ' ' + inl(it.l.trim()) + (PUNCT.test(nt) ? '' : ' ') + nt;
+          i++;
+          continue;
+        }
+      }
+      res.push(it);
+    }
+    return res;
+  }
+
+  async function vAssemble(blocks, answers) {
+    const out = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i], kind = vKind(b), ai = answers.get(i);
+      if (kind === 'svg') {
+        const u = vSvgToDataUrl(b.html);
+        if (u) out.push({ h: buildFigureWrapperHtml(u, 'Figure') });
+        continue;
+      }
+      if (kind === 'badimg') {
+        out.push({ l: (b.html || '').replace(/<[^>]+>/g, '').trim() });
+        continue;
+      }
+      if (kind === 'img') {
+        const whole = buildFigureWrapperHtml(b.src, 'Figure');
+        if (!ai) { out.push({ h: whole }); continue; }
+        const piece = [];
+        let ok = true;
+        for (const l of ai) {
+          const m = l.match(/^@@FIG\D+(\d+)\D+(\d+)\D+(\d+)\D+(\d+)/);
+          if (m) {
+            try { piece.push({ h: buildFigureWrapperHtml(await vCrop(b, m.slice(1).map(Number)), 'Figure') }); }
+            catch (_e) { ok = false; break; }
+            continue;
+          }
+          if (l.startsWith('@@')) continue;
+          if (!vTexOk(l)) { ok = false; break; }
+          piece.push({ l });
+        }
+        if (ok && piece.length) out.push(...piece); else out.push({ h: whole });
+        continue;
+      }
+      let lines = ai ? ai.filter(l => !l.startsWith('@@')) : null;
+      if (!lines || !lines.length || !lines.every(vTexOk)) lines = vBlockLines(b, false);
+      if (kind === 'table') {
+        const rows = lines.map(l => '<tr>' + l.split(' | ').map(c => `<td>${escapeHtmlText(c)}</td>`).join('') + '</tr>').join('');
+        out.push({ h: `<table>${rows}</table>` });
+      } else {
+        lines.forEach(l => out.push({ l }));
+      }
+    }
+    return vMergeInline(out).map(it => it.h !== undefined ? it.h : vLineHtml(it.l)).join('');
+  }
+
+  async function vSmartPptx(file, apiKey) {
+    vSay('جاري قراءة الشرائح بترتيبها الحقيقي...');
+    const blocks = await readPptx(file);
+    if (!blocks.length) throw new Error('لم يتم العثور على أي محتوى داخل ملف PPTX.');
+
+    const needs = [];
+    blocks.forEach((b, i) => {
+      const k = vKind(b);
+      if (k === 'img') needs.push(i);
+      else if (k === 'text' || k === 'table') {
+        if (/<math/i.test(b.html || '') || V_MATHY.test(vBlockLines(b, false).join(' '))) needs.push(i);
+      }
+    });
+
+    const answers = new Map();
+    const failed = [];
+    const total = Math.ceil(blocks.slides / V_BATCH_SIZE);
+    for (let n = 0; n < total; n++) {
+      const items = needs.filter(i => blocks[i].slide >= n * V_BATCH_SIZE && blocks[i].slide < (n + 1) * V_BATCH_SIZE);
+      if (!items.length) continue;
+      vSay(`إرسال الدفعة ${n + 1} من ${total} (الشرائح ${n * V_BATCH_SIZE + 1}-${Math.min((n + 1) * V_BATCH_SIZE, blocks.slides)})...`);
+      try {
+        await vRunItems(items, blocks, apiKey, answers);
+      } catch (e) {
+        failed.push(n + 1);
+      }
+    }
+
+    vSay('جاري ترتيب الجذاذة...');
+    const html = await vAssemble(blocks, answers);
+    await applyVParsedContentToFiche(html || '<p>Aucun contenu extrait.</p>', true);
+    if (failed.length) {
+      vLastWarn = `تعذرت الدفعات ${failed.join('، ')}: بقيت صورها كما هي ونصوصها دون تحويل المعادلات. أعد المحاولة لاحقاً.`;
+    }
+  }
+
+  async function processVPPTXInBatches(file, apiKey) {
+    return vSmartPptx(file, apiKey);
+  }
+
+  async function processVPPTXInBatchesOld(file, apiKey) {
+    const allSlides = await parseVPPTXStructure(file);
+    if (!allSlides.length) {
+      throw new Error('لم يتم العثور على أي شرائح داخل ملف PPTX.');
+    }
+
+    const totalBatches = Math.ceil(allSlides.length / V_BATCH_SIZE);
+    let combinedHtml = '';
+
+    for (let i = 0; i < allSlides.length; i += V_BATCH_SIZE) {
+      const batchIndex = Math.floor(i / V_BATCH_SIZE) + 1;
+      const batchSlides = allSlides.slice(i, i + V_BATCH_SIZE);
+      const batchStartNum = batchSlides[0].slideNumber;
+      const batchEndNum = batchSlides[batchSlides.length - 1].slideNumber;
+
+      vSay(`إرسال الدفعة ${batchIndex} من ${totalBatches} (الشرائح ${batchStartNum}-${batchEndNum})...`);
+
+      const batchHtml = await callVGeminiForSlideBatch(batchSlides, apiKey);
+      if (batchHtml && batchHtml.trim()) {
+        combinedHtml += `<div class="slide-block">${batchHtml}</div>`;
+      }
+    }
+
+    await applyVParsedContentToFiche(combinedHtml || '<p>Aucun contenu extrait.</p>');
+  }
+
+  async function extractEmbeddedPdfImages(page, pageNum) {
+    const items = [];
+    if (!window.pdfjsLib || !window.pdfjsLib.OPS) return items;
+
+    try {
+      const ops = await page.getOperatorList();
+      const fnArray = ops.fnArray || [];
+      const argsArray = ops.argsArray || [];
+      const seenObjNames = new Set();
+
+      for (let idx = 0; idx < fnArray.length; idx++) {
+        const fn = fnArray[idx];
+        if (fn === pdfjsLib.OPS.paintImageXObject || fn === pdfjsLib.OPS.paintInlineImageXObject) {
+          const args = argsArray[idx] || [];
+          const imgName = args[0];
+
+          if (typeof imgName === 'string') {
+            if (seenObjNames.has(imgName)) continue;
+            seenObjNames.add(imgName);
+
+            const imgObj = await new Promise(resolve => {
+              try {
+                page.objs.get(imgName, data => resolve(data));
+              } catch (_e) {
+                resolve(null);
+              }
+            });
+
+            if (imgObj && imgObj.width && imgObj.height && (imgObj.width * imgObj.height >= 4000)) {
+              const c = document.createElement('canvas');
+              c.width = imgObj.width;
+              c.height = imgObj.height;
+              const ctx = c.getContext('2d');
+              const imgData = ctx.createImageData(imgObj.width, imgObj.height);
+
+              if (imgObj.data) {
+                if (imgObj.data.length === imgObj.width * imgObj.height * 4) {
+                  imgData.data.set(imgObj.data);
+                } else if (imgObj.data.length === imgObj.width * imgObj.height * 3) {
+                  for (let p = 0, q = 0; p < imgObj.data.length; p += 3, q += 4) {
+                    imgData.data[q] = imgObj.data[p];
+                    imgData.data[q + 1] = imgObj.data[p + 1];
+                    imgData.data[q + 2] = imgObj.data[p + 2];
+                    imgData.data[q + 3] = 255;
+                  }
+                }
+                ctx.putImageData(imgData, 0, 0);
+                items.push({
+                  id: `P${pageNum}_IMG${items.length + 1}`,
+                  mimeType: 'image/png',
+                  dataUrl: c.toDataURL('image/png')
+                });
+              }
+            }
+          } else if (imgName && typeof imgName === 'object' && imgName.width && imgName.height && (imgName.width * imgName.height >= 4000)) {
+            const c = document.createElement('canvas');
+            c.width = imgName.width;
+            c.height = imgName.height;
+            const ctx = c.getContext('2d');
+            if (imgName.data && imgName.data.length === imgName.width * imgName.height * 4) {
+              const imgData = ctx.createImageData(imgName.width, imgName.height);
+              imgData.data.set(imgName.data);
+              ctx.putImageData(imgData, 0, 0);
+              items.push({
+                id: `P${pageNum}_INLINE${items.length + 1}`,
+                mimeType: 'image/png',
+                dataUrl: c.toDataURL('image/png')
+              });
+            }
+          }
+        }
+      }
+    } catch (_err) {
+      return items;
+    }
+    return items;
+  }
+
+  async function processVPDFInBatches(apiKey) {
+    if (!vPdfArrayBuffer || !window.pdfjsLib) {
+      throw new Error('تعذر قراءة ملف PDF.');
+    }
+    const loadingTask = pdfjsLib.getDocument({ data: vPdfArrayBuffer });
+    const pdfDoc = await loadingTask.promise;
+    const totalPages = pdfDoc.numPages;
+
+    const renderedPages = [];
+    for (let p = 1; p <= totalPages; p++) {
+      vSay(`تحويل الصفحة ${p} من ${totalPages}...`);
+      const page = await pdfDoc.getPage(p);
+      const viewport = page.getViewport({ scale: 1.75 });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      const pageImageDataUrl = canvas.toDataURL('image/png');
+      const embeddedMediaItems = await extractEmbeddedPdfImages(page, p);
+
+      renderedPages.push({
+        slideNumber: p,
+        paragraphs: [],
+        mediaItems: embeddedMediaItems,
+        pageImageDataUrl,
+        mimeType: 'image/png'
+      });
+    }
+
+    const totalBatches = Math.ceil(renderedPages.length / V_BATCH_SIZE);
+    let combinedHtml = '';
+    for (let i = 0; i < renderedPages.length; i += V_BATCH_SIZE) {
+      const batchIndex = Math.floor(i / V_BATCH_SIZE) + 1;
+      const batchPages = renderedPages.slice(i, i + V_BATCH_SIZE);
+      const startNum = batchPages[0].slideNumber;
+      const endNum = batchPages[batchPages.length - 1].slideNumber;
+
+      vSay(`إرسال الدفعة ${batchIndex} من ${totalBatches} (الصفحات ${startNum}-${endNum})...`);
+
+      const batchHtml = await callVGeminiForSlideBatch(batchPages, apiKey);
+      if (batchHtml && batchHtml.trim()) {
+        combinedHtml += `<div class="slide-block">${batchHtml}</div>`;
+      }
+    }
+
+    await applyVParsedContentToFiche(combinedHtml || '<p>Aucun contenu extrait.</p>');
+  }
+
+  async function processVSingleImage(file, apiKey) {
+    vSay('إرسال الدفعة 1 من 1 (الشريحة 1-1)...');
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = err => reject(err);
+    });
+
+    const html = await callVGeminiForSlideBatch([{
+      slideNumber: 1,
+      paragraphs: [],
+      mediaItems: [],
+      pageImageDataUrl: dataUrl,
+      mimeType: file.type || 'image/png'
+    }], apiKey);
+
+    await applyVParsedContentToFiche(`<div class="slide-block">${html || ''}</div>`);
+  }
+
+  function isHighDemandOrTransientError(status, message) {
+    const msg = String(message || '');
+    if (status === 429 || status === 500 || status === 502 || status === 503 || status === 504) {
+      return true;
+    }
+    return /high demand|spikes in demand|overloaded|unavailable|temporarily|try again later|resource has been exhausted|quota|rate limit|deadline exceeded|internal error|service unavailable/i.test(msg);
+  }
+
+  async function callVGeminiForSlideBatch(batchSlides, apiKey) {
+    const parts = [];
+    const summaryLines = [];
+
+    batchSlides.forEach(slide => {
+      summaryLines.push(`=== Diapositive / Page ${slide.slideNumber} ===`);
+      if (slide.paragraphs && slide.paragraphs.length) {
+        summaryLines.push('Texte complet de la diapositive (À EXTRAIRE EN INTÉGRALITÉ SOUS FORME DE TEXTE STRUCTURÉ, JAMAIS EN IMAGE) :');
+        slide.paragraphs.forEach(p => summaryLines.push('• ' + p));
+      }
+      if (slide.mediaItems && slide.mediaItems.length) {
+        summaryLines.push('Images embarquées détectées dans cette diapositive/page (insère [[FIG:ID]] UNIQUEMENT si l’image est une vraie figure géométrique, un schéma ou un diagramme ; si c’est du texte, un titre, une définition, une propriété, une règle, une remarque, une activité ou un exercice, ne mets PAS [[FIG:ID]] et transcris son texte) :');
+        slide.mediaItems.forEach(item => summaryLines.push(`- ID=${item.id}`));
+      }
+    });
+
+    const prompt = `Tu es un expert en pédagogie des mathématiques.
+Traite ce lot complet de ${batchSlides.length} diapositive(s)/page(s) en HTML propre et structuré.
+
+RÈGLES STRICTES CONTRE LA CONVERSION DU TEXTE EN IMAGE ET POUR LA PRÉSERVATION DES FIGURES / SCHÉMAS / DIAGRAMMES :
+1. NE JAMAIS convertir du texte, des paragraphes, des titres, des définitions, des propriétés, des règles, des remarques, des activités, des exercices ou des pages entières en images. Tout le texte doit rester du texte HTML structuré (jamais transformé en image ni dupliqué sous forme d'image).
+2. EXTRAIS 100% DU CONTENU TEXTUEL DE CHAQUE DIAPOSITIVE/PAGE SANS RIEN OMETTRE NI RÉSUMER : chaque titre, chaque "Activité", chaque "Propriété", chaque "Définition", chaque "Exemple", chaque "Règle", chaque "Remarque", chaque "Exercice d'application", chaque question et chaque formule mathématique doivent apparaître intégralement en texte.
+3. N'insère [[FIG:ID]] QUE pour les images embarquées fournies qui sont de véritables figures géométriques, schémas ou diagrammes. Ne mets JAMAIS [[FIG:ID]] pour une image qui contient du texte, des titres, des équations ou des exercices (transcris plutôt le texte s'il n'est pas déjà présent).
+4. NE GÉNÈRE JAMAIS de marqueurs [[CROP:...]] ni de recadrages de texte ou de page.
+5. Évite les doublons de lignes ou d'images.
+6. Enveloppe chaque ligne ou paragraphe textuel dans <div class="lesson-line">...</div>.
+7. Titre principal avec chiffre romain (I, II, III, IV, V...) : TOUT le titre (chiffre romain + intitulé) en ROUGE <span class="ped-roman-title">...</span>.
+8. Élément commençant par un chiffre ou une lettre suivi d'une parenthèse fermante ")" (1), 2), a), b)...) : le sous-titre / marqueur en VERT <span class="ped-green-item">...</span> suivi d'un saut de ligne <br> après le sous-titre / sous-élément pour commencer proprement sur une nouvelle ligne.
+9. Applique obligatoirement les classes suivantes sur les mots-clés correspondants (y compris au pluriel ou suivis d'un numéro/deux-points) :
+   - "Définition", "Définitions", "Exemple", "Exemples" -> <span class="ped-def-ex">...</span> (bleu ciel #0284C7)
+   - "Remarque", "Remarques" -> <span class="ped-rem">...</span> (marron #78350F)
+   - "Propriété", "Propriétés" -> <span class="ped-prop">...</span> (orange #EA580C)
+   - "Règle", "Règles" -> <span class="ped-rule">...</span> (rose #EC4899)
+   - "Activité", "Activités" -> <span class="ped-act">...</span> (vert-bleu #0D9488)
+   - "Exercice d'application", "Exercices d'application", "Application" -> <span class="ped-app">...</span> (violet #9333EA)
+10. Écris les expressions mathématiques en LaTeX avec $...$.
+11. Corrige les fautes de frappe évidentes sans changer le sens ni le contenu : lettres répétées par erreur (ex. "médiatricaaaaae" -> "médiatrice"), lettre isolée parasite après un titre (ex. "Application :c" -> "Application :"), fautes d'orthographe simples ("doite" -> "droite", "les longueur" -> "les longueurs").
+12. Retourne UNIQUEMENT le HTML brut (sans \`\`\`html ni \`\`\`).
+
+${summaryLines.join('\n')}`;
+
+    parts.push({ text: prompt });
+
+    batchSlides.forEach(slide => {
+      if (slide.pageImageDataUrl) {
+        const cleanB64 = slide.pageImageDataUrl.replace(/^data:[^;]+;base64,/, '');
+        parts.push({ text: `Page / Image numéro ${slide.slideNumber}` });
+        parts.push({
+          inlineData: {
+            mimeType: slide.mimeType || 'image/png',
+            data: cleanB64
+          }
+        });
+      }
+      if (slide.mediaItems && slide.mediaItems.length) {
+        slide.mediaItems.forEach(item => {
+          const cleanB64 = item.dataUrl.replace(/^data:[^;]+;base64,/, '');
+          parts.push({ text: `Image ID: ${item.id}` });
+          parts.push({
+            inlineData: {
+              mimeType: item.mimeType || 'image/png',
+              data: cleanB64
+            }
+          });
+        });
+      }
+    });
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${V_GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const requestBody = JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0.1,
+        maxOutputTokens: 8192
+      }
+    });
+
+    const startTime = Date.now();
+    const deadline = startTime + V_MAX_BATCH_WAIT_MS;
+    const congestionErrorMsg = 'الخادم مزدحم حالياً، تم إلغاء الطلب بعد انقضاء 4 دقائق. يرجى المحاولة لاحقاً.';
+    let resultJson = null;
+    let retryDelayMs = 4000;
+
+    while (true) {
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) {
+        throw new Error(congestionErrorMsg);
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), remainingMs);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody,
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        const parsedBody = await response.json().catch(() => null);
+        const apiErrorObj = parsedBody && parsedBody.error ? parsedBody.error : null;
+        const errMsg = (apiErrorObj && apiErrorObj.message) || (!response.ok ? `HTTP ${response.status}` : '');
+
+        if (!response.ok || apiErrorObj) {
+          if (isHighDemandOrTransientError(response.status, errMsg) && Date.now() < deadline) {
+            const waitMs = Math.min(retryDelayMs, Math.max(0, deadline - Date.now()));
+            if (waitMs > 0) {
+              await new Promise(resolve => setTimeout(resolve, waitMs));
+              retryDelayMs = Math.min(retryDelayMs + 2000, 8000);
+              continue;
+            }
+            throw new Error(congestionErrorMsg);
+          }
+
+          throw new Error(errMsg || `HTTP ${response.status}`);
+        }
+
+        resultJson = parsedBody;
+        break;
+      } catch (fetchErr) {
+        clearTimeout(timeoutId);
+
+        const errText = fetchErr && fetchErr.message ? fetchErr.message : '';
+
+        if ((fetchErr && fetchErr.name === 'AbortError') || Date.now() >= deadline) {
+          throw new Error(congestionErrorMsg);
+        }
+
+        const isRetryable =
+          fetchErr instanceof TypeError ||
+          isHighDemandOrTransientError(0, errText) ||
+          /network|failed to fetch|load failed|timeout|reset|aborted/i.test(errText);
+
+        if (isRetryable && Date.now() < deadline) {
+          const waitMs = Math.min(retryDelayMs, Math.max(0, deadline - Date.now()));
+          if (waitMs > 0) {
+            await new Promise(resolve => setTimeout(resolve, waitMs));
+            retryDelayMs = Math.min(retryDelayMs + 2000, 8000);
+            continue;
+          }
+          throw new Error(congestionErrorMsg);
+        }
+
+        throw fetchErr;
+      }
+    }
+
+    let rawHtml = '';
+    const candidateParts = resultJson &&
+      resultJson.candidates &&
+      resultJson.candidates[0] &&
+      resultJson.candidates[0].content &&
+      resultJson.candidates[0].content.parts;
+
+    if (Array.isArray(candidateParts)) {
+      rawHtml = candidateParts.map(p => p.text || '').join('\n');
+    }
+
+    rawHtml = rawHtml
+      .replace(/^```html\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+
+    const mediaLookup = {};
+    const allowedPageImageSet = new Set();
+    batchSlides.forEach(slide => {
+      if (slide.pageImageDataUrl) {
+        allowedPageImageSet.add(slide.pageImageDataUrl);
+      }
+      (slide.mediaItems || []).forEach(item => {
+        mediaLookup[item.id] = item;
+      });
+    });
+
+    rawHtml = rawHtml.replace(/\[\[\s*FIG\s*:\s*([A-Za-z0-9_]+)\s*\]\]/g, function (_match, figId) {
+      const item = mediaLookup[figId];
+      if (!item) return '';
+      return buildFigureWrapperHtml(item.dataUrl, `Figure / Diagramme ${figId}`);
+    });
+
+    rawHtml = rawHtml.replace(/\[\[\s*(?:FIG|CROP)\s*:[^\]]*\]\]/g, '');
+
+    rawHtml = rawHtml.replace(/<img\b[^>]*>/gi, function (imgTag) {
+      const srcMatch = imgTag.match(/\bsrc=["']([^"']+)["']/i);
+      const srcVal = srcMatch ? srcMatch[1] : '';
+      if (!srcVal || allowedPageImageSet.has(srcVal)) {
+        return '';
+      }
+      return imgTag;
+    });
+
+    return rawHtml;
+  }
+
+  function escapeHtmlText(str) {
+    return (str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function buildFigureWrapperHtml(dataUrl, altText) {
+    return `<div class="figure-wrapper"><img src="${dataUrl}" class="detected-figure" alt="${escapeHtmlText(altText || 'Figure')}"><div class="figure-toolbar no-print"><button type="button" onclick="vResizeFigure(this, 10)" class="fig-btn"><i class="fa-solid fa-plus"></i> Agrandir</button><button type="button" onclick="vResizeFigure(this, -10)" class="fig-btn"><i class="fa-solid fa-minus"></i> Réduire</button><button type="button" onclick="vFigAction(this,'del')" class="fig-btn" style="background:#DC2626">🗑️ حذف</button><button type="button" onclick="vFigAction(this,'up')" class="fig-btn" style="background:#0369a1">⬆️ حذف الفراغ فوق</button><button type="button" onclick="vFigAction(this,'down')" class="fig-btn" style="background:#0369a1">⬇️ حذف الفراغ أسفل</button><button type="button" onclick="vFigAction(this,'reset')" class="fig-btn" style="background:#475569">↺ المكان الأصلي</button></div></div>`;
+  }
+
+  function normalizeKey(str) {
+    return (str || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function enforcePedagogicalFormattingAndDeduplicate(htmlString, keepDuplicates) {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = htmlString || '';
+
+    tempDiv.querySelectorAll('script, style').forEach(el => el.remove());
+
+    tempDiv.querySelectorAll('img').forEach(img => {
+      if (!img.closest('.figure-wrapper')) {
+        const src = img.getAttribute('src') || '';
+        const alt = img.getAttribute('alt') || 'Figure';
+        if (src) {
+          const tmpHolder = document.createElement('div');
+          tmpHolder.innerHTML = buildFigureWrapperHtml(src, alt);
+          if (tmpHolder.firstElementChild) {
+            img.replaceWith(tmpHolder.firstElementChild);
+          }
+        } else {
+          img.remove();
+        }
+      } else {
+        img.classList.add('detected-figure');
+      }
+    });
+
+    const seenTexts = new Set();
+    const seenImages = new Set();
+
+    tempDiv.querySelectorAll('.figure-wrapper').forEach(wrap => {
+      const img = wrap.querySelector('img');
+      const src = img ? (img.getAttribute('src') || '') : '';
+      if (!src) {
+        wrap.remove();
+        return;
+      }
+      if (!keepDuplicates && seenImages.has(src)) {
+        wrap.remove();
+      } else {
+        seenImages.add(src);
+      }
+    });
+
+    const blocks = Array.from(tempDiv.querySelectorAll('.lesson-line, p, h1, h2, h3, h4, h5, h6, li'));
+    blocks.forEach(block => {
+      if (block.closest('.figure-wrapper') || block.querySelector('img, .figure-wrapper')) return;
+      const text = (block.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text) {
+        block.remove();
+        return;
+      }
+
+      const key = normalizeKey(text);
+      if (!keepDuplicates && seenTexts.has(key)) {
+        block.remove();
+        return;
+      }
+      seenTexts.add(key);
+
+      if (/^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)(?:\s*[\).\-–]+\s*|\s+)/.test(text)) {
+        block.innerHTML = `<span class="ped-roman-title">${escapeHtmlText(text)}</span>`;
+        return;
+      }
+
+      const subMatch = text.match(/^((?:\d+|[A-Za-z])(?:\)|[-–](?=\s))(?:\s*[-–.]\s*[^:.\n]+)?)\s*(.*)$/);
+      if (subMatch) {
+        const prefix = subMatch[1].trim();
+        const rest = (subMatch[2] || '').trim();
+        const coloredRest = applyKeywordColorSpans(rest);
+        block.innerHTML = `<span class="ped-green-item">${escapeHtmlText(prefix)}</span><br>${coloredRest}`;
+        return;
+      }
+
+      block.innerHTML = applyKeywordColorSpans(text);
+    });
+
+    return tempDiv.innerHTML.trim();
+  }
+
+  function applyKeywordColorSpans(text) {
+    let safe = escapeHtmlText(text || '');
+    if (!safe) return '';
+
+    const rules = [
+      {
+        regex: /(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])((?:Exercices?\s+d['’]application|Applications?)(?:\s*\d+)?\s*:?)(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])/gi,
+        className: 'ped-app'
+      },
+      {
+        regex: /(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])((?:D[ée]finitions?|Exemples?)(?:\s*\d+)?\s*:?)(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])/gi,
+        className: 'ped-def-ex'
+      },
+      {
+        regex: /(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])((?:Remarques?)(?:\s*\d+)?\s*:?)(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])/gi,
+        className: 'ped-rem'
+      },
+      {
+        regex: /(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])((?:Propri[ée]t[ée]s?)(?:\s*\d+)?\s*:?)(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])/gi,
+        className: 'ped-prop'
+      },
+      {
+        regex: /(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])((?:R[èe]gles?)(?:\s*\d+)?\s*:?)(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])/gi,
+        className: 'ped-rule'
+      },
+      {
+        regex: /(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])((?:Activit[ée]s?)(?:\s*\d+)?\s*:?)(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])/gi,
+        className: 'ped-act'
+      }
+    ];
+
+    rules.forEach(rule => {
+      safe = safe.replace(rule.regex, function (_match, boundary, keyword) {
+        return `${boundary}<span class="${rule.className}">${keyword}</span>`;
+      });
+    });
+
+    return `<span class="ped-normal">${safe}</span>`;
+  }
+
+  function wrapParagraphsWithColorPicker(container) {
+    const blocks = Array.from(container.querySelectorAll('.lesson-line, p, h1, h2, h3, h4, h5, h6, li'));
+    blocks.forEach(block => {
+      if (block.closest('.editable-paragraph-block')) return;
+      if (block.querySelector('img')) return;
+      if (!(block.textContent || '').trim()) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'editable-paragraph-block';
+
+      const contentHolder = document.createElement('div');
+      contentHolder.className = 'paragraph-body';
+      contentHolder.innerHTML = block.innerHTML;
+      contentHolder.dataset.src = block.innerHTML;
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'paragraph-color-bar no-print';
+
+      const mkAct = (label, bg, fn) => {
+        const bt = document.createElement('button');
+        bt.type = 'button';
+        bt.className = 'act-btn';
+        bt.textContent = label;
+        bt.style.background = bg;
+        bt.addEventListener('click', ev => { ev.stopPropagation(); fn(bt); });
+        toolbar.appendChild(bt);
+      };
+      mkAct('✏️ تغيير', '#7c3aed', async bt => {
+        if (!contentHolder.isContentEditable) {
+          const tmp = document.createElement('div');
+          tmp.innerHTML = contentHolder.dataset.src || '';
+          contentHolder.textContent = tmp.textContent || contentHolder.textContent;
+          contentHolder.contentEditable = 'true';
+          contentHolder.focus();
+          bt.textContent = 'تم ✓';
+          bt.style.background = '#0f766e';
+        } else {
+          const html = escapeHtmlText(contentHolder.textContent || '');
+          contentHolder.contentEditable = 'false';
+          contentHolder.dataset.src = html;
+          contentHolder.innerHTML = html;
+          bt.textContent = '✏️ تغيير';
+          bt.style.background = '#7c3aed';
+          if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            await window.MathJax.typesetPromise([contentHolder]);
+          }
+        }
+      });
+      mkAct('🗑️ حذف', '#DC2626', () => { if (confirm('حذف هذه الفقرة؟')) wrapper.remove(); });
+      mkAct('⬆️ حذف الفراغ فوق', '#0369a1', () => vGapAbove(wrapper));
+      mkAct('⬇️ حذف الفراغ أسفل', '#0369a1', () => vGapBelow(wrapper));
+      mkAct('↺ المكان الأصلي', '#475569', () => { wrapper.style.marginTop = ''; });
+
+      PEDAGOGICAL_PALETTE.forEach(item => {
+        const swatchBtn = document.createElement('button');
+        swatchBtn.type = 'button';
+        swatchBtn.className = 'color-swatch-btn';
+        swatchBtn.textContent = item.label;
+        swatchBtn.style.color = item.color;
+        swatchBtn.style.borderColor = item.color;
+        swatchBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          applyColorToParagraphBody(contentHolder, item);
+        });
+        toolbar.appendChild(swatchBtn);
+      });
+
+      wrapper.addEventListener('click', function (ev) {
+        if (ev.target.closest('.color-swatch-btn, .act-btn') || contentHolder.isContentEditable) return;
+        container.querySelectorAll('.editable-paragraph-block.active-paragraph').forEach(activeEl => {
+          if (activeEl !== wrapper) activeEl.classList.remove('active-paragraph');
+        });
+        wrapper.classList.toggle('active-paragraph');
+      });
+
+      wrapper.appendChild(contentHolder);
+      wrapper.appendChild(toolbar);
+      block.replaceWith(wrapper);
+    });
+  }
+
+  async function applyColorToParagraphBody(contentHolder, paletteItem) {
+    const srcBox = document.createElement('div');
+    srcBox.innerHTML = contentHolder.dataset.src || '';
+    const rawText = ((srcBox.textContent || contentHolder.textContent) || '').trim();
+    const span = document.createElement('span');
+    span.className = paletteItem.className;
+    span.style.color = paletteItem.color;
+    span.textContent = rawText;
+    contentHolder.innerHTML = '';
+    contentHolder.appendChild(span);
+
+    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+      await window.MathJax.typesetPromise([contentHolder]);
+    }
+  }
+
+  /* تصحيح الأخطاء المطبعية الواضحة في النص (خارج وسوم HTML) */
+  function vFixTypos(html) {
+    return String(html || '').split(/(<[^>]*>)/).map(part => {
+      if (!part || part.startsWith('<')) return part;
+      return part
+        // حروف رياضية مزخرفة (𝒆𝒙𝒆𝒎𝒑𝒍𝒆) ← حروف عادية
+        .replace(/[\u{1D400}-\u{1D7FF}]/gu, c => c.normalize('NFKC'))
+        // حرف صغير مكرر 4 مرات أو أكثر بالخطأ: médiatricaaaaaae ← médiatrice
+        .replace(/([a-zà-ÿœæ])\1{3,}/gu, '')
+        // حرف صغير مكرر 3 مرات ← مرة واحدة
+        .replace(/([a-zà-ÿœæ])\1{2}/gu, '$1');
+    }).join('');
+  }
+
+  /* حذف حرف زائد بعد عنوان ونقطتين: «Application :c» ← «Application :» */
+  function vFixStrayLetters(root) {
+    const KW = /^\s*(?:Activit|Application|Exemple|Remarque|Propri|D[ée]finition|R[èe]gle|Exercice)[^:]{0,40}:\s*[a-zA-Z]\s*$/i;
+    root.querySelectorAll('.lesson-line, p, li').forEach(block => {
+      if (!KW.test(block.textContent || '')) return;
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      let last = null, n;
+      while ((n = walker.nextNode())) if (n.textContent.trim()) last = n;
+      if (last && /[a-zA-Z]\s*$/.test(last.textContent) && !/[a-zA-Z]{2}\s*$/.test(last.textContent)) {
+        last.textContent = last.textContent.replace(/[a-zA-Z]\s*$/, '');
+      }
+    });
+  }
+
+  async function applyVParsedContentToFiche(htmlContent, keepDuplicates) {
+    const cell1 = $('cell-content-1');
+    if (!cell1) return;
+    cell1.innerHTML = enforcePedagogicalFormattingAndDeduplicate(vFixTypos(htmlContent), keepDuplicates);
+    vFixStrayLetters(cell1);
+    wrapParagraphsWithColorPicker(cell1);
+    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+      await window.MathJax.typesetPromise([cell1]);
+    }
+    initDragAndDropForVFigures();
+  }
+
+  /* حذف الفراغات: يرفع العنصر حتى يلتصق بما فوقه (القياس على المحتوى دون أشرطة الأدوات) */
+  function vContentRect(el) {
+    let t = el;
+    if (el.classList.contains('figure-wrapper')) t = el.querySelector('img') || el;
+    else if (el.classList.contains('editable-paragraph-block')) t = el.querySelector('.paragraph-body') || el;
+    return t.getBoundingClientRect();
+  }
+  function vGapAbove(el) {
+    const prev = el && el.previousElementSibling;
+    if (!prev) return;
+    for (let n = 0; n < 3; n++) {
+      const gap = el.getBoundingClientRect().top - vContentRect(prev).bottom - 4;
+      if (gap < 1) return;
+      el.style.marginTop = ((parseFloat(getComputedStyle(el).marginTop) || 0) - gap) + 'px';
+    }
+  }
+  function vGapBelow(el) {
+    const next = el && el.nextElementSibling;
+    if (next) vGapAbove(next);
+  }
+  window.vFigAction = function (btn, act) {
+    const w = btn.closest('.figure-wrapper');
+    if (!w) return;
+    if (act === 'del') { if (confirm('حذف هذا الشكل؟')) w.remove(); }
+    else if (act === 'up') vGapAbove(w);
+    else if (act === 'down') vGapBelow(w);
+    else if (act === 'reset') { w.style.marginTop = ''; const f = w.querySelector('.detected-figure'); if (f) { f.style.transform = ''; f.style.position = ''; } }
+  };
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('#vWrap .active-paragraph').forEach(e => e.classList.remove('active-paragraph'));
+    document.querySelectorAll('#vWrap .active-fig').forEach(e => e.classList.remove('active-fig'));
+  });
+  /* انقر الشكل لإظهار أزراره */
+  $('vWrap').addEventListener('click', ev => {
+    if (ev.target.closest('.figure-toolbar')) return;
+    const img = ev.target.closest('.detected-figure');
+    document.querySelectorAll('#vWrap .active-fig').forEach(e => { if (!img || e !== img.closest('.figure-wrapper')) e.classList.remove('active-fig'); });
+    if (img) img.closest('.figure-wrapper').classList.toggle('active-fig');
+  });
+
+  window.vResizeFigure = function (btn, delta) {
+    const wrapper = btn.closest('.figure-wrapper');
+    if (!wrapper) return;
+    const img = wrapper.querySelector('.detected-figure');
+    if (!img) return;
+    let currentWidth = parseFloat(img.style.width) || 65;
+    let newWidth = currentWidth + delta;
+    if (newWidth < 20) newWidth = 20;
+    if (newWidth > 100) newWidth = 100;
+    img.style.width = newWidth + '%';
+  };
+
+  function initDragAndDropForVFigures() {
+    const wrappers = document.querySelectorAll('#vWrap .figure-wrapper');
+    wrappers.forEach(wrapper => {
+      const fig = wrapper.querySelector('.detected-figure');
+      if (!fig) return;
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      function dragStart(e) {
+        isDragging = true;
+        const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+        startX = clientX;
+        startY = clientY;
+        fig.style.position = 'relative';
+
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', dragEnd);
+        document.addEventListener('touchmove', drag, { passive: false });
+        document.addEventListener('touchend', dragEnd);
+      }
+
+      function drag(e) {
+        if (!isDragging) return;
+        if (e.type === 'touchmove') e.preventDefault();
+        const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        fig.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
+
+      function dragEnd() {
+        isDragging = false;
+        document.removeEventListener('mousemove', drag);
+        document.removeEventListener('mouseup', dragEnd);
+        document.removeEventListener('touchmove', drag);
+        document.removeEventListener('touchend', dragEnd);
+      }
+
+      fig.addEventListener('mousedown', dragStart);
+      fig.addEventListener('touchstart', dragStart, { passive: true });
+    });
+  }
+})();
+</script>
+</body>
+</html>
